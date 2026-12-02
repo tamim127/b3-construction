@@ -1,6 +1,17 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Pause, Play, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Image as ImageIcon,
+  Images,
+  MapPin,
+  Pause,
+  Play,
+  Video,
+  X,
+} from 'lucide-react';
 import { PROJECT_CATEGORIES, PROJECTS } from '../data/siteData';
 import { FallbackImage } from './FallbackImage';
 
@@ -43,6 +54,134 @@ function MarqueeRow({ items, trackClass, onSelectProject }) {
           </button>
         ))}
       </div>
+    </div>
+  );
+}
+
+function ProjectMediaGallery({ onSelectProject }) {
+  const [mediaFilter, setMediaFilter] = useState('all');
+
+  const mediaItems = PROJECTS.flatMap((project) => [
+    {
+      id: `${project.id}-photo`,
+      type: 'photo',
+      project,
+      src: project.image,
+      alt: project.alt,
+    },
+    ...(project.video
+      ? [
+          {
+            id: `${project.id}-video`,
+            type: 'video',
+            project,
+            src: project.video,
+            alt: `${project.title} project video walkthrough`,
+          },
+        ]
+      : []),
+  ]);
+
+  const filteredMedia = mediaItems.filter(
+    (item) => mediaFilter === 'all' || item.type === mediaFilter,
+  );
+  const hasVideos = mediaItems.some((item) => item.type === 'video');
+
+  return (
+    <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 mt-16 lg:mt-20">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-7">
+        <div>
+          <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3 flex items-center gap-3">
+            <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
+            PROJECT MEDIA
+          </p>
+          <h3 className="font-display font-bold uppercase tracking-tight leading-none text-3xl sm:text-4xl text-white">
+            PICTURES &amp; <span className="text-[#FF6A00]">VIDEO.</span>
+          </h3>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#BDBDBD]">
+            Browse project photography now, with room for jobsite walkthroughs and final-build videos as your portfolio grows.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2" role="group" aria-label="Filter project media">
+          {[
+            { id: 'all', label: 'All', icon: Images },
+            { id: 'photo', label: 'Pictures', icon: ImageIcon },
+            { id: 'video', label: 'Videos', icon: Video },
+          ].map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setMediaFilter(id)}
+              className={`inline-flex items-center gap-2 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+                mediaFilter === id
+                  ? 'bg-[#FF6A00] text-white'
+                  : 'bg-[#101010] border border-white/15 text-[#BDBDBD] hover:text-white hover:border-[#FF6A00]'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {mediaFilter === 'video' && !hasVideos ? (
+        <div className="border border-dashed border-white/20 bg-[#101010] px-6 py-12 text-center">
+          <Video className="w-8 h-8 mx-auto text-[#FF6A00]" aria-hidden="true" />
+          <h4 className="mt-4 font-display font-bold uppercase tracking-wide text-white text-lg">
+            VIDEO WALKTHROUGHS COMING SOON
+          </h4>
+          <p className="mt-2 max-w-md mx-auto text-sm leading-relaxed text-[#929292]">
+            Add a video URL to any project in the portfolio data and it will appear here with a poster image and playback controls.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {filteredMedia.map((item) => (
+            <div
+              key={item.id}
+              className="group relative aspect-[4/3] overflow-hidden bg-[#101010] border border-white/[0.14] hover:border-[#FF6A00] transition-colors"
+            >
+              {item.type === 'video' ? (
+                <video
+                  src={item.src}
+                  poster={item.project.image}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  aria-label={item.alt}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(item.project)}
+                  className="w-full h-full text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF6A00]"
+                  aria-label={`View ${item.project.title} project details`}
+                >
+                  <FallbackImage
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    fallbackLabel={item.project.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-4">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FF6A00]">
+                      {item.project.category}
+                    </p>
+                    <h4 className="mt-1 font-display font-bold uppercase tracking-wide text-sm text-white leading-snug">
+                      {item.project.title}
+                    </h4>
+                  </div>
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -164,6 +303,8 @@ export function ProjectsSection() {
           onSelectProject={setSelectedProject}
         />
       </div>
+
+      <ProjectMediaGallery onSelectProject={setSelectedProject} />
 
       <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 mt-12 lg:mt-14 flex justify-center">
         <button
