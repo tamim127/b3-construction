@@ -67,10 +67,10 @@ export function ContactSection({ preselectedService }) {
   return (
     <section
       id="contact"
-      className="relative w-full bg-[#101010] py-24 lg:py-32 border-b border-white/[0.16]"
+      className="relative w-full bg-[#101010] py-14 sm:py-24 lg:py-32 border-b border-white/[0.16]"
     >
       <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-start">
           <motion.div
             initial={!shouldReduceMotion && { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -83,7 +83,7 @@ export function ContactSection({ preselectedService }) {
               GET STARTED
             </p>
 
-            <h2 className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[42px] sm:text-[52px] lg:text-[58px] text-white text-balance">
+            <h2 className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[32px] sm:text-[46px] md:text-[52px] lg:text-[58px] text-white text-balance">
               READY TO BUILD <span className="text-[#FF6A00]">YOUR NEXT PROJECT?</span>
             </h2>
 
@@ -106,7 +106,9 @@ export function ContactSection({ preselectedService }) {
                 </li>
                 <li className="flex items-start gap-3.5">
                   <Mail className="w-4 h-4 text-[#FF6A00] mt-0.5 shrink-0" aria-hidden="true" />
-                  <span>estimates@b3construction-placeholder.example</span>
+                  <span className="break-all sm:break-normal">
+                    estimates@b3construction-placeholder.example
+                  </span>
                 </li>
                 <li className="flex items-start gap-3.5">
                   <MapPin className="w-4 h-4 text-[#FF6A00] mt-0.5 shrink-0" aria-hidden="true" />
@@ -134,7 +136,7 @@ export function ContactSection({ preselectedService }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 bg-[#171717] border border-white/[0.16] p-6 sm:p-8 lg:p-10"
+            className="lg:col-span-7 bg-[#171717] border border-white/[0.16] p-5 sm:p-8 lg:p-10"
           >
             {submitted && (
               <div
@@ -170,7 +172,7 @@ export function ContactSection({ preselectedService }) {
                     onChange={(e) => handleChange('fullName', e.target.value)}
                     placeholder="John Miller"
                     aria-invalid={!!errors.fullName}
-                    className="w-full px-4 py-3 bg-[#101010] border border-white/[0.16] focus:border-[#FF6A00] focus:outline-none text-sm text-white placeholder:text-[#929292] transition-colors"
+                    className="w-full px-4 py-3 bg-[#101010] border border-white/[0.16] focus:border-[#FF6A00] focus:outline-none text-base sm:text-sm text-white placeholder:text-[#929292] transition-colors"
                   />
                   {errors.fullName && (
                     <p className="mt-1.5 text-xs text-[#FF6A00]">{errors.fullName}</p>
@@ -191,7 +193,7 @@ export function ContactSection({ preselectedService }) {
                     onChange={(e) => handleChange('email', e.target.value)}
                     placeholder="name@company.com"
                     aria-invalid={!!errors.email}
-                    className="w-full px-4 py-3 bg-[#101010] border border-white/[0.16] focus:border-[#FF6A00] focus:outline-none text-sm text-white placeholder:text-[#929292] transition-colors"
+                    className="w-full px-4 py-3 bg-[#101010] border border-white/[0.16] focus:border-[#FF6A00] focus:outline-none text-base sm:text-sm text-white placeholder:text-[#929292] transition-colors"
                   />
                   {errors.email && <p className="mt-1.5 text-xs text-[#FF6A00]">{errors.email}</p>}
                 </div>
@@ -212,7 +214,7 @@ export function ContactSection({ preselectedService }) {
                     onChange={(e) => handleChange('phone', e.target.value)}
                     placeholder="(555) 234-5678"
                     aria-invalid={!!errors.phone}
-                    className="w-full px-4 py-3 bg-[#101010] border border-white/[0.16] focus:border-[#FF6A00] focus:outline-none text-sm text-white placeholder:text-[#929292] transition-colors"
+                    className="w-full px-4 py-3 bg-[#101010] border border-white/[0.16] focus:border-[#FF6A00] focus:outline-none text-base sm:text-sm text-white placeholder:text-[#929292] transition-colors"
                   />
                   {errors.phone && <p className="mt-1.5 text-xs text-[#FF6A00]">{errors.phone}</p>}
                 </div>
@@ -229,7 +231,7 @@ export function ContactSection({ preselectedService }) {
                     value={formState.projectType}
                     onChange={(e) => handleChange('projectType', e.target.value)}
                     aria-invalid={!!errors.projectType}
-                    className="w-full px-4 py-3 bg-[#101010] border border-white/[0.16] focus:border-[#FF6A00] focus:outline-none text-sm text-white transition-colors cursor-pointer"
+                    className="w-full px-4 py-3 bg-[#101010] border border-white/[0.16] focus:border-[#FF6A00] focus:outline-none text-base sm:text-sm text-white transition-colors cursor-pointer"
                   >
                     <option value="" className="bg-[#101010] text-[#929292]">
                       Select a service category
@@ -288,7 +290,7 @@ export function ContactSection({ preselectedService }) {
                   onChange={(e) => handleChange('projectDetails', e.target.value)}
                   placeholder="Describe approximate dimensions, bay doors, site clearing needs, or timeline goals..."
                   aria-invalid={!!errors.projectDetails}
-                  className="w-full px-4 py-3 bg-[#101010] border border-white/[0.16] focus:border-[#FF6A00] focus:outline-none text-sm text-white placeholder:text-[#929292] transition-colors resize-y"
+                  className="w-full px-4 py-3 bg-[#101010] border border-white/[0.16] focus:border-[#FF6A00] focus:outline-none text-base sm:text-sm text-white placeholder:text-[#929292] transition-colors resize-y"
                 />
                 {errors.projectDetails && (
                   <p className="mt-1.5 text-xs text-[#FF6A00]">{errors.projectDetails}</p>

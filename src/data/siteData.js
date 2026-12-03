@@ -1,5 +1,5 @@
 import logoImage from '../assets/aistudio/image_df17ccc6.png';
-import heroImage from '../assets/aistudio/image_e4e9c2d8.png';
+import heroB3BuildingImg from '../assets/images/hero_b3_building.jpg';
 import aboutSteelImg from '../assets/images/about_steel_craftsmanship_1795554480780.jpg';
 import serviceRanchImg from '../assets/images/service_ranch_livestock_1795554480780.jpg';
 import serviceCarportImg from '../assets/images/service_carport_awning_1795554481829.jpg';
@@ -14,7 +14,7 @@ import avatarDemo1Img from '../assets/images/avatar_demo_1_1795554484708.jpg';
 import avatarDemo4Img from '../assets/images/avatar_demo_4_1795554486302.jpg';
 
 export const LOGO_IMAGE = logoImage;
-export const HERO_IMAGE = heroImage;
+export const HERO_IMAGE = heroB3BuildingImg;
 export const ABOUT_IMAGE = aboutSteelImg;
 
 export const NAV_ITEMS = [

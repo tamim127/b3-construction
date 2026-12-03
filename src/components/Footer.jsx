@@ -27,9 +27,9 @@ export function Footer({ onSelectService }) {
   }, [legalModal]);
 
   return (
-    <footer className="relative w-full bg-[#0A0A0A] pt-20 pb-10 overflow-hidden">
+    <footer className="relative w-full bg-[#0A0A0A] pt-14 sm:pt-20 pb-8 sm:pb-10 overflow-hidden">
       <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6">
-        <div className="pb-14 border-b border-white/[0.16] overflow-hidden">
+        <div className="pb-10 sm:pb-14 border-b border-white/[0.16] overflow-hidden">
           <motion.div
             initial={!shouldReduceMotion && { opacity: 0, y: 48 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -39,17 +39,17 @@ export function Footer({ onSelectService }) {
           >
             <div className="flex items-center gap-4">
               <span aria-hidden="true" className="w-12 h-[3px] bg-[#FF6A00]" />
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D5D5D5]">
+              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#D5D5D5]">
                 BUILT FOR STRENGTH · ENGINEERED TO ENDURE
               </span>
             </div>
-            <p className="font-display font-bold uppercase tracking-[-0.02em] leading-[0.88] text-[52px] sm:text-[92px] md:text-[124px] lg:text-[154px] text-white select-none">
+            <p className="font-display font-bold uppercase tracking-[-0.02em] leading-[0.9] text-[clamp(2.25rem,10.2vw,9.625rem)] text-white select-none">
               B3 <span className="text-[#FF6A00]">CONSTRUCTION</span>
             </p>
           </motion.div>
         </div>
 
-        <div className="py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 border-b border-white/[0.14]">
+        <div className="py-10 sm:py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 border-b border-white/[0.14]">
           <div className="lg:col-span-4">
             <a href="#home" aria-label="Back to top" className="inline-block">
               <img
@@ -67,7 +67,7 @@ export function Footer({ onSelectService }) {
               <a
                 href="#contact"
                 aria-label="Connect via Instagram (placeholder link)"
-                className="w-10 h-10 flex items-center justify-center border border-white/[0.16] bg-[#141414] text-[#D5D5D5] hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors"
+                className="w-11 h-11 flex items-center justify-center border border-white/[0.16] bg-[#141414] text-[#D5D5D5] hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors"
               >
                 <svg
                   className="w-4 h-4"
@@ -84,7 +84,7 @@ export function Footer({ onSelectService }) {
               <a
                 href="#contact"
                 aria-label="Connect via Facebook (placeholder link)"
-                className="w-10 h-10 flex items-center justify-center border border-white/[0.16] bg-[#141414] text-[#D5D5D5] hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors"
+                className="w-11 h-11 flex items-center justify-center border border-white/[0.16] bg-[#141414] text-[#D5D5D5] hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors"
               >
                 <svg
                   className="w-4 h-4"
@@ -99,7 +99,7 @@ export function Footer({ onSelectService }) {
               <a
                 href="#contact"
                 aria-label="Connect via LinkedIn (placeholder link)"
-                className="w-10 h-10 flex items-center justify-center border border-white/[0.16] bg-[#141414] text-[#D5D5D5] hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors"
+                className="w-11 h-11 flex items-center justify-center border border-white/[0.16] bg-[#141414] text-[#D5D5D5] hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors"
               >
                 <svg
                   className="w-4 h-4"

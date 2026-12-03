@@ -177,44 +177,51 @@ export function Navbar({ onRequestEstimate }) {
       </div>
 
       {mobileOpen && (
-        <div
-          id="mobile-navigation-drawer"
-          className="lg:hidden absolute top-[72px] inset-x-0 bg-[#0c0c0c] border-b border-white/[0.16] shadow-2xl"
-        >
-          <nav aria-label="Mobile Navigation" className="px-4 py-6 flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeId === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  onClick={() => handleNavClick(item.id)}
-                  className={`flex items-center justify-between px-3 py-3 text-sm font-semibold tracking-[0.12em] uppercase border-b border-white/10 transition-colors ${
-                    isActive ? 'text-[#FF6A00]' : 'text-[#D5D5D5] hover:text-white'
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className={`w-2 h-2 bg-[#FF6A00] transition-opacity ${
-                      isActive ? 'opacity-100' : 'opacity-0'
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+            className="lg:hidden fixed inset-0 top-[72px] bg-black/60 backdrop-blur-xs z-30"
+          />
+          <div
+            id="mobile-navigation-drawer"
+            className="lg:hidden absolute top-[72px] inset-x-0 z-40 max-h-[calc(100dvh-72px)] overflow-y-auto bg-[#0c0c0c] border-b border-white/[0.16] shadow-2xl"
+          >
+            <nav aria-label="Mobile Navigation" className="px-4 py-6 flex flex-col gap-1">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeId === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    onClick={() => handleNavClick(item.id)}
+                    className={`flex items-center justify-between px-3 py-3.5 text-sm font-semibold tracking-[0.12em] uppercase border-b border-white/10 transition-colors ${
+                      isActive ? 'text-[#FF6A00]' : 'text-[#D5D5D5] hover:text-white'
                     }`}
-                  />
-                </a>
-              );
-            })}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onRequestEstimate();
-              }}
-              className="mt-4 w-full py-3.5 px-5 border border-[#FF6A00] bg-[#FF6A00]/15 hover:bg-[#FF6A00] text-white font-display text-base font-semibold tracking-[0.1em] uppercase text-center transition-colors cursor-pointer"
-            >
-              REQUEST AN ESTIMATE &gt;
-            </button>
-          </nav>
-        </div>
+                  >
+                    <span>{item.label}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`w-2 h-2 bg-[#FF6A00] transition-opacity ${
+                        isActive ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                  </a>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onRequestEstimate();
+                }}
+                className="mt-4 w-full py-3.5 px-5 border border-[#FF6A00] bg-[#FF6A00]/15 hover:bg-[#FF6A00] text-white font-display text-base font-semibold tracking-[0.1em] uppercase text-center transition-colors cursor-pointer"
+              >
+                REQUEST AN ESTIMATE &gt;
+              </button>
+            </nav>
+          </div>
+        </>
       )}
     </header>
   );

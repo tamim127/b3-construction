@@ -20,7 +20,9 @@
     background-color: var(--bg-black);
     color: var(--text-white);
     scroll-behavior: smooth;
+    scroll-padding-top: 76px;
     overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -37,42 +39,87 @@
     font-family: var(--font-display);
   }
 
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   :focus-visible {
     outline: 2px solid var(--accent-orange);
     outline-offset: 3px;
   }
 }
 
-.font-body {
-  font-family: var(--font-body);
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.industrial-dark-texture {
-  background-color: #0b0b0b;
-  background-image:
-    radial-gradient(80% 34% at 12% 96%, #ff6a003d 0%, #ff6a000f 44%, #0000 74%),
-    radial-gradient(circle at 26% 32%, #ffffff0f 0%, #0000 48%),
-    radial-gradient(circle at 14% 64%, #ffffff09 0%, #0000 44%),
-    radial-gradient(circle at 34% 18%, #ffffff0b 0%, #0000 40%),
-    linear-gradient(90deg, #0000008c 0%, #12121226 45%, #1c1c1c1a 100%);
-}
-
-@media (width >= 1024px) {
-  .hero-left-panel-clip {
-    clip-path: polygon(0 0, 39.66% 0, 22.5% 100%, 0 100%);
+@layer components {
+  .font-body {
+    font-family: var(--font-body);
   }
 
-  .navbar-left-panel-clip {
-    clip-path: polygon(0 0, 41.12% 0, 38.44% 100%, 0 100%);
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .industrial-dark-texture {
+    background-color: #0b0b0b;
+    background-image:
+      radial-gradient(80% 34% at 12% 96%, #ff6a003d 0%, #ff6a000f 44%, #0000 74%),
+      radial-gradient(circle at 26% 32%, #ffffff0f 0%, #0000 48%),
+      radial-gradient(circle at 14% 64%, #ffffff09 0%, #0000 44%),
+      radial-gradient(circle at 34% 18%, #ffffff0b 0%, #0000 40%),
+      linear-gradient(90deg, #0000008c 0%, #12121226 45%, #1c1c1c1a 100%);
+  }
+
+  @media (width >= 1024px) {
+    .hero-left-panel-clip {
+      clip-path: polygon(0 0, 38.44% 0, 25% 100%, 0 100%);
+    }
+
+    .navbar-left-panel-clip {
+      clip-path: polygon(0 0, 41.12% 0, 38.44% 100%, 0 100%);
+    }
+  }
+
+  .hero-glow-pulse {
+    animation: 4.5s ease-in-out infinite diagonal-glow-pulse;
+  }
+
+  .marquee-track-ltr {
+    will-change: transform;
+    width: max-content;
+    animation: 44s linear infinite marquee-ltr;
+    display: flex;
+  }
+
+  .marquee-track-rtl {
+    will-change: transform;
+    width: max-content;
+    animation: 48s linear infinite marquee-rtl;
+    display: flex;
+  }
+
+  .marquee-track-ltr-slow {
+    will-change: transform;
+    width: max-content;
+    animation: 52s linear infinite marquee-ltr;
+    display: flex;
+  }
+
+  .projects-marquee-zone:hover .marquee-track-ltr,
+  .projects-marquee-zone:hover .marquee-track-rtl,
+  .projects-marquee-zone:hover .marquee-track-ltr-slow,
+  .projects-marquee-zone.is-paused .marquee-track-ltr,
+  .projects-marquee-zone.is-paused .marquee-track-rtl,
+  .projects-marquee-zone.is-paused .marquee-track-ltr-slow {
+    animation-play-state: paused;
   }
 }
 
@@ -84,10 +131,6 @@
   50% {
     opacity: 1;
   }
-}
-
-.hero-glow-pulse {
-  animation: 4.5s ease-in-out infinite diagonal-glow-pulse;
 }
 
 @keyframes marquee-ltr {
@@ -106,36 +149,6 @@
   to {
     transform: translate(-50%);
   }
-}
-
-.marquee-track-ltr {
-  will-change: transform;
-  width: max-content;
-  animation: 44s linear infinite marquee-ltr;
-  display: flex;
-}
-
-.marquee-track-rtl {
-  will-change: transform;
-  width: max-content;
-  animation: 48s linear infinite marquee-rtl;
-  display: flex;
-}
-
-.marquee-track-ltr-slow {
-  will-change: transform;
-  width: max-content;
-  animation: 52s linear infinite marquee-ltr;
-  display: flex;
-}
-
-.projects-marquee-zone:hover .marquee-track-ltr,
-.projects-marquee-zone:hover .marquee-track-rtl,
-.projects-marquee-zone:hover .marquee-track-ltr-slow,
-.projects-marquee-zone.is-paused .marquee-track-ltr,
-.projects-marquee-zone.is-paused .marquee-track-rtl,
-.projects-marquee-zone.is-paused .marquee-track-ltr-slow {
-  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

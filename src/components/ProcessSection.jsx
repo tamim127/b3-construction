@@ -7,7 +7,7 @@ export function ProcessSection() {
   return (
     <section
       id="process"
-      className="relative w-full bg-[#101010] py-24 lg:py-32 border-b border-white/[0.16]"
+      className="relative w-full bg-[#101010] py-14 sm:py-24 lg:py-32 border-b border-white/[0.16]"
     >
       <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6">
         <motion.div
@@ -15,13 +15,13 @@ export function ProcessSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-14 lg:mb-16"
+          className="mb-10 sm:mb-14 lg:mb-16"
         >
           <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3 flex items-center gap-3">
             <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
             HOW WE BUILD
           </p>
-          <h2 className="font-display font-bold uppercase tracking-tight leading-[1.02] text-[42px] sm:text-[52px] lg:text-[60px] text-white text-balance">
+          <h2 className="font-display font-bold uppercase tracking-tight leading-[1.02] text-[32px] sm:text-[46px] md:text-[52px] lg:text-[60px] text-white text-balance">
             YOUR PROJECT. <span className="text-[#FF6A00]">OUR PROCESS.</span>
           </h2>
         </motion.div>

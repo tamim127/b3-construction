@@ -103,7 +103,7 @@ function ProjectMediaGallery({ onSelectProject }) {
           </p>
         </div>
 
-        <div className="flex items-center gap-2" role="group" aria-label="Filter project media">
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter project media">
           {[
             { id: 'all', label: 'All', icon: Images },
             { id: 'photo', label: 'Pictures', icon: ImageIcon },
@@ -238,9 +238,9 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative w-full bg-[#171717] py-24 lg:py-32 border-b border-white/[0.16] overflow-hidden"
+      className="relative w-full bg-[#171717] py-14 sm:py-24 lg:py-32 border-b border-white/[0.16] overflow-hidden"
     >
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 mb-12 lg:mb-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 mb-10 sm:mb-12 lg:mb-14 flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
         <motion.div
           initial={!shouldReduceMotion && { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -251,7 +251,7 @@ export function ProjectsSection() {
             <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
             OUR WORK
           </p>
-          <h2 className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[42px] sm:text-[54px] lg:text-[62px] text-white text-balance">
+          <h2 className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[34px] sm:text-[48px] md:text-[54px] lg:text-[62px] text-white text-balance">
             BUILT WITH <span className="text-[#FF6A00]">PURPOSE.</span>
             <br />
             BUILT TO LAST.

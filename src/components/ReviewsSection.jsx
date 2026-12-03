@@ -43,7 +43,7 @@ export function ReviewsSection() {
   return (
     <section
       id="reviews"
-      className="relative w-full bg-[#171717] py-24 lg:py-32 border-b border-white/[0.16]"
+      className="relative w-full bg-[#171717] py-14 sm:py-24 lg:py-32 border-b border-white/[0.16]"
     >
       <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -57,12 +57,12 @@ export function ReviewsSection() {
               <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
               CLIENT REVIEWS · SAMPLE MOCKUP
             </p>
-            <h2 className="font-display font-bold uppercase tracking-tight leading-[1.02] text-[42px] sm:text-[52px] lg:text-[60px] text-white text-balance">
+            <h2 className="font-display font-bold uppercase tracking-tight leading-[1.02] text-[32px] sm:text-[46px] md:text-[52px] lg:text-[60px] text-white text-balance">
               TRUST BUILT THROUGH <span className="text-[#FF6A00]">EVERY PROJECT.</span>
             </h2>
           </motion.div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center justify-between md:justify-end gap-3 shrink-0 w-full md:w-auto">
             <span className="text-xs font-medium text-[#929292] tabular-nums mr-2">
               {currentIndex + 1}–{Math.min(currentIndex + visibleCount, REVIEWS.length)} of{' '}
               {REVIEWS.length}
@@ -88,14 +88,14 @@ export function ReviewsSection() {
           </div>
         </div>
 
-        <div className="mt-14 md:mt-20 overflow-hidden">
+        <div className="mt-8 sm:mt-14 md:mt-20 overflow-hidden">
           <div
             className="flex transition-transform duration-500 ease-out -mx-3"
             style={{ transform: `translate3d(-${translatePct}%, 0, 0)` }}
           >
             {REVIEWS.map((review) => (
               <div key={review.id} className="w-full sm:w-1/2 lg:w-1/3 shrink-0 px-3">
-                <article className="h-full flex flex-col justify-between bg-[#101010] border border-white/[0.14] p-7 sm:p-8">
+                <article className="h-full flex flex-col justify-between bg-[#101010] border border-white/[0.14] p-5 sm:p-7 lg:p-8">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-5">
                       <div

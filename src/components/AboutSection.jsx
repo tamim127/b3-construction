@@ -21,7 +21,7 @@ export function AboutSection({ onDiscoverClick }) {
     <section
       id="about"
       ref={sectionRef}
-      className="relative w-full bg-[#171717] py-24 lg:py-32 border-b border-white/[0.16] overflow-hidden"
+      className="relative w-full bg-[#171717] py-14 sm:py-24 lg:py-32 border-b border-white/[0.16] overflow-hidden"
     >
       <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
@@ -42,7 +42,7 @@ export function AboutSection({ onDiscoverClick }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[44px] sm:text-[54px] lg:text-[62px] text-white text-balance"
+              className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[34px] sm:text-[48px] md:text-[54px] lg:text-[62px] text-white text-balance"
             >
               BUILT ON <span className="text-[#FF6A00]">QUALITY.</span>
               <br />

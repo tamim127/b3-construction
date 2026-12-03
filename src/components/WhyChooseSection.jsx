@@ -17,10 +17,10 @@ export function WhyChooseSection() {
   return (
     <section
       id="why-us"
-      className="relative w-full bg-[#101010] py-24 lg:py-32 border-b border-white/[0.16]"
+      className="relative w-full bg-[#101010] py-14 sm:py-24 lg:py-32 border-b border-white/[0.16]"
     >
       <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-14">
           <motion.div
             initial={!shouldReduceMotion && { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -31,7 +31,7 @@ export function WhyChooseSection() {
               <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
               THE B3 STANDARD
             </p>
-            <h2 className="font-display font-bold uppercase tracking-tight leading-[1.02] text-[42px] sm:text-[52px] lg:text-[60px] text-white text-balance">
+            <h2 className="font-display font-bold uppercase tracking-tight leading-[1.02] text-[32px] sm:text-[46px] md:text-[52px] lg:text-[60px] text-white text-balance">
               WHY CHOOSE <span className="text-[#FF6A00]">B3 CONSTRUCTION?</span>
             </h2>
           </motion.div>

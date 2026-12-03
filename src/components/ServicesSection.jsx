@@ -71,9 +71,9 @@ export function ServicesSection({ onSelectService }) {
   return (
     <section
       id="services"
-      className="relative w-full bg-[#101010] py-20 lg:py-28 border-b border-white/[0.16]"
+      className="relative w-full bg-[#101010] py-14 sm:py-20 lg:py-28 border-b border-white/[0.16]"
     >
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 mb-12 lg:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 mb-10 sm:mb-12 lg:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
         <motion.div
           initial={!shouldReduceMotion && { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -84,7 +84,7 @@ export function ServicesSection({ onSelectService }) {
             <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
             FEATURED SERVICES
           </p>
-          <h2 className="font-display font-bold uppercase tracking-tight leading-[1.02] text-[40px] sm:text-[50px] lg:text-[58px] text-white text-balance">
+          <h2 className="font-display font-bold uppercase tracking-tight leading-[1.02] text-[32px] sm:text-[44px] md:text-[50px] lg:text-[58px] text-white text-balance">
             SPECIALIZED <span className="text-[#FF6A00]">BUILDING</span> SOLUTIONS
           </h2>
         </motion.div>
