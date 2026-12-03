@@ -1,10 +1,11 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { ABOUT_IMAGE } from '../data/siteData';
+import { useSiteContent } from '../context/SiteContentContext';
 import { FallbackImage } from './FallbackImage';
 
 export function AboutSection({ onDiscoverClick }) {
+  const { settings } = useSiteContent();
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -34,7 +35,7 @@ export function AboutSection({ onDiscoverClick }) {
               className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-4 flex items-center gap-3"
             >
               <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
-              ABOUT B3 CONSTRUCTION
+              {settings.aboutEyebrow}
             </motion.p>
 
             <motion.h2
@@ -44,9 +45,7 @@ export function AboutSection({ onDiscoverClick }) {
               transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[34px] sm:text-[48px] md:text-[54px] lg:text-[62px] text-white text-balance"
             >
-              BUILT ON <span className="text-[#FF6A00]">QUALITY.</span>
-              <br />
-              DRIVEN BY <span className="text-[#FF6A00]">CRAFTSMANSHIP.</span>
+              {settings.aboutTitle}
             </motion.h2>
 
             <motion.div
@@ -56,18 +55,8 @@ export function AboutSection({ onDiscoverClick }) {
               transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
               className="mt-6 space-y-4 text-[15px] sm:text-base leading-relaxed text-[#D5D5D5] max-w-[60ch]"
             >
-              <p>
-                At B3 Construction, every structure begins with honest groundwork and disciplined
-                steel execution. Whether erecting a commercial warehouse, configuring a custom
-                workshop, or preparing acreage for a new facility, we build with structural
-                integrity at the core of every decision.
-              </p>
-              <p>
-                Our customer-focused team works directly with property owners, ranch operators, and
-                commercial clients to deliver practical, long-lasting building solutions—balancing
-                heavy-duty materials, clean architectural finishes, and attentive jobsite
-                follow-through.
-              </p>
+              <p>{settings.aboutParagraph1}</p>
+              <p>{settings.aboutParagraph2}</p>
             </motion.div>
 
             <motion.div
@@ -79,26 +68,26 @@ export function AboutSection({ onDiscoverClick }) {
             >
               <div>
                 <p className="font-display text-lg font-semibold uppercase tracking-wide text-white">
-                  STRUCTURAL STEEL
+                  {settings.aboutPillar1Title}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-[#929292]">
-                  Heavy-gauge framing built for real-world load and weather demands.
+                  {settings.aboutPillar1Desc}
                 </p>
               </div>
               <div>
                 <p className="font-display text-lg font-semibold uppercase tracking-wide text-white">
-                  TURNKEY SITE PREP
+                  {settings.aboutPillar2Title}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-[#929292]">
-                  Clearing, grading, and engineered pads under coordinated oversight.
+                  {settings.aboutPillar2Desc}
                 </p>
               </div>
               <div>
                 <p className="font-display text-lg font-semibold uppercase tracking-wide text-white">
-                  DIRECT COLLABORATION
+                  {settings.aboutPillar3Title}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-[#929292]">
-                  Clear scope alignment from initial concept to final walkthrough.
+                  {settings.aboutPillar3Desc}
                 </p>
               </div>
             </motion.div>
@@ -139,7 +128,7 @@ export function AboutSection({ onDiscoverClick }) {
             >
               <motion.div style={{ y: imageY }} className="w-full h-[112%] -mt-[6%]">
                 <FallbackImage
-                  src={ABOUT_IMAGE}
+                  src={settings.aboutImage}
                   alt="Red-iron structural steel I-beams, bolted connections, and poured concrete slab inside a newly framed building"
                   loading="eager"
                   fallbackLabel="Structural Steel Craftsmanship"

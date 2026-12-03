@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
-import { LOGO_IMAGE, SERVICES } from '../data/siteData';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export function Footer({ onSelectService }) {
+  const { settings, services } = useSiteContent();
   const shouldReduceMotion = useReducedMotion();
   const [legalModal, setLegalModal] = useState(null);
 
@@ -40,7 +41,7 @@ export function Footer({ onSelectService }) {
             <div className="flex items-center gap-4">
               <span aria-hidden="true" className="w-12 h-[3px] bg-[#FF6A00]" />
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#D5D5D5]">
-                BUILT FOR STRENGTH · ENGINEERED TO ENDURE
+                {settings.footerTagline}
               </span>
             </div>
             <p className="font-display font-bold uppercase tracking-[-0.02em] leading-[0.9] text-[clamp(2.25rem,10.2vw,9.625rem)] text-white select-none">
@@ -53,15 +54,14 @@ export function Footer({ onSelectService }) {
           <div className="lg:col-span-4">
             <a href="#home" aria-label="Back to top" className="inline-block">
               <img
-                src={LOGO_IMAGE}
-                alt="B3 Construction Logo"
+                src={settings.logoImage}
+                alt={settings.brandName}
                 className="h-14 w-auto object-contain"
                 referrerPolicy="no-referrer"
               />
             </a>
             <p className="mt-4 text-sm leading-relaxed text-[#929292] max-w-[36ch]">
-              Delivering quality metal buildings, custom structures, ranch facilities, entrance
-              gates, and site preparation built to last.
+              {settings.footerDescription}
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
@@ -154,7 +154,7 @@ export function Footer({ onSelectService }) {
               SERVICES
             </h3>
             <ul className="space-y-3 text-sm text-[#929292]">
-              {SERVICES.map((service) => (
+              {services.map((service) => (
                 <li key={service.id}>
                   <button
                     type="button"

@@ -1,0 +1,211 @@
+import { createContext, useContext, useEffect, useState } from 'react';
+import {
+  ABOUT_IMAGE,
+  HERO_IMAGE,
+  LOGO_IMAGE,
+  PROCESS_STEPS,
+  PROJECT_CATEGORIES,
+  PROJECTS,
+  REVIEWS,
+  SERVICES,
+  WHY_CHOOSE_ITEMS,
+} from '../data/siteData';
+import { fetchAllCmsContent, resolveWixImageUrl } from '../lib/wix';
+
+const DEFAULT_SETTINGS = {
+  brandName: 'B3 Construction',
+  logoImage: LOGO_IMAGE,
+  heroEyebrow: 'NORTH CENTRAL TEXAS',
+  heroHeadline1: 'YOUR LAND.',
+  heroHeadline2: 'YOUR VISION.',
+  heroHeadline3: 'BUILT BY B3.',
+  heroSubtitle:
+    'Custom metal buildings, ranch improvements and property construction across North Central Texas.',
+  heroPrimaryCta: 'REQUEST AN ESTIMATE',
+  heroSecondaryCta: 'EXPLORE SERVICES',
+  heroImage: HERO_IMAGE,
+  servicesEyebrow: 'FEATURED SERVICES',
+  servicesTitle: 'SPECIALIZED BUILDING SOLUTIONS',
+  servicesSubtitle:
+    'From ranch working facilities to clear-span steel buildings and complete site preparation, select any discipline below to request a tailored estimate.',
+  aboutEyebrow: 'ABOUT B3 CONSTRUCTION',
+  aboutTitle: 'BUILT ON QUALITY. DRIVEN BY CRAFTSMANSHIP.',
+  aboutParagraph1:
+    'At B3 Construction, every structure begins with honest groundwork and disciplined steel execution. Whether erecting a commercial warehouse, configuring a custom workshop, or preparing acreage for a new facility, we build with structural integrity at the core of every decision.',
+  aboutParagraph2:
+    'Our customer-focused team works directly with property owners, ranch operators, and commercial clients to deliver practical, long-lasting building solutions—balancing heavy-duty materials, clean architectural finishes, and attentive jobsite follow-through.',
+  aboutImage: ABOUT_IMAGE,
+  aboutPillar1Title: 'STRUCTURAL STEEL',
+  aboutPillar1Desc: 'Heavy-gauge framing built for real-world load and weather demands.',
+  aboutPillar2Title: 'TURNKEY SITE PREP',
+  aboutPillar2Desc: 'Clearing, pad grading, and entrance access coordinated under one roof.',
+  aboutPillar3Title: 'DIRECT COMMUNICATION',
+  aboutPillar3Desc: 'Straightforward scopes, clean jobsites, and responsive project updates.',
+  whyEyebrow: 'THE B3 STANDARD',
+  whyTitle: 'WHY CHOOSE B3 CONSTRUCTION?',
+  whySubtitle:
+    'Six core commitments guide how we plan, fabricate, grade, and deliver every project on your property.',
+  projectsEyebrow: 'OUR WORK',
+  projectsTitle: 'BUILT WITH PURPOSE. BUILT TO LAST.',
+  projectsSubtitle: 'Project showcase gallery · Hover to pause · Select any build for specs',
+  processEyebrow: 'HOW WE BUILD',
+  processTitle: 'YOUR PROJECT. OUR PROCESS.',
+  reviewsEyebrow: 'CLIENT REVIEWS',
+  reviewsTitle: 'TRUST BUILT THROUGH EVERY PROJECT.',
+  contactEyebrow: 'GET STARTED',
+  contactTitle: 'READY TO BUILD YOUR NEXT PROJECT?',
+  contactSubtitle: 'Tell us about your project and let our team help you take the next step.',
+  contactNote:
+    'Share your target dimensions, building category, and property location to discuss site requirements, timelines, and custom options.',
+  contactPhone: '(555) 019-2834',
+  contactEmail: 'estimates@b3construction.example',
+  contactAddress: 'North Central Texas',
+  contactHours: 'Mon – Fri: 7:00 AM – 5:00 PM',
+  footerTagline: 'BUILT FOR STRENGTH · ENGINEERED TO ENDURE',
+  footerDescription:
+    'Delivering quality metal buildings, custom structures, ranch facilities, entrance gates, and site preparation built to last.',
+};
+
+const DEFAULT_VALUE = {
+  settings: DEFAULT_SETTINGS,
+  services: SERVICES,
+  projects: PROJECTS,
+  projectCategories: PROJECT_CATEGORIES,
+  whyChooseItems: WHY_CHOOSE_ITEMS,
+  processSteps: PROCESS_STEPS,
+  reviews: REVIEWS,
+  isLiveCmsLoaded: false,
+};
+
+const SiteContentContext = createContext(DEFAULT_VALUE);
+
+export function SiteContentProvider({ children }) {
+  const [content, setContent] = useState(DEFAULT_VALUE);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadFromWix = async () => {
+      try {
+        const cms = await fetchAllCmsContent();
+        if (!active) return;
+
+        const mergedSettings = {
+          ...DEFAULT_SETTINGS,
+          ...(cms.settings || {}),
+          logoImage: resolveWixImageUrl(cms.settings?.logoImage, DEFAULT_SETTINGS.logoImage),
+          heroImage: resolveWixImageUrl(cms.settings?.heroImage, DEFAULT_SETTINGS.heroImage),
+          aboutImage: resolveWixImageUrl(cms.settings?.aboutImage, DEFAULT_SETTINGS.aboutImage),
+        };
+
+        const mappedServices =
+          cms.services.length > 0
+            ? cms.services.map((s, idx) => ({
+                id: s.slug || s._id || `service-${idx}`,
+                title: s.title || '',
+                shortLabel: s.shortLabel || s.title || '',
+                description: s.description || '',
+                image: resolveWixImageUrl(s.image, SERVICES[idx % SERVICES.length]?.image || ''),
+                alt: s.alt || s.title || 'B3 Construction Service',
+              }))
+            : SERVICES;
+
+        const mappedProjects =
+          cms.projects.length > 0
+            ? cms.projects.map((p, idx) => ({
+                id: p.slug || p._id || `project-${idx}`,
+                row: Number(p.row) || ((idx % 3) + 1),
+                title: p.title || '',
+                category: p.category || 'Metal Buildings',
+                location: p.location || 'North Central Texas',
+                dimensions: p.dimensions || '',
+                framing: p.framing || '',
+                finish: p.finish || '',
+                description: p.description || '',
+                image: resolveWixImageUrl(p.image, PROJECTS[idx % PROJECTS.length]?.image || ''),
+                alt: p.alt || p.title || 'B3 Construction Project',
+                video: p.video || '',
+              }))
+            : PROJECTS;
+
+        const dynamicCategories = [
+          'All',
+          ...Array.from(new Set(mappedProjects.map((p) => p.category).filter(Boolean))),
+        ];
+
+        const mappedWhy =
+          cms.whyItems.length > 0
+            ? cms.whyItems.map((w, idx) => ({
+                id: w.slug || w._id || `why-${idx}`,
+                title: w.title || '',
+                description: w.description || '',
+                iconName: w.iconName || 'hammer',
+              }))
+            : WHY_CHOOSE_ITEMS;
+
+        const mappedProcess =
+          cms.processSteps.length > 0
+            ? cms.processSteps.map((step, idx) => ({
+                number: step.number || `0${idx + 1}`,
+                title: step.title || '',
+                description: step.description || '',
+              }))
+            : PROCESS_STEPS;
+
+        const mappedReviews =
+          cms.reviews.length > 0
+            ? cms.reviews.map((r, idx) => ({
+                id: r._id || `rev-${idx}`,
+                name: r.name || 'Client',
+                role: r.role || 'Property Owner',
+                projectLabel: r.projectLabel || 'Custom Build',
+                quote: r.quote || '',
+                avatar: resolveWixImageUrl(r.avatar, ''),
+                initials:
+                  r.initials ||
+                  (r.name || 'B3')
+                    .split(' ')
+                    .map((w) => w[0])
+                    .join('')
+                    .slice(0, 2)
+                    .toUpperCase(),
+                rating: Number(r.rating) || 5,
+              }))
+            : REVIEWS;
+
+        setContent({
+          settings: mergedSettings,
+          services: mappedServices,
+          projects: mappedProjects,
+          projectCategories: dynamicCategories.length > 1 ? dynamicCategories : PROJECT_CATEGORIES,
+          whyChooseItems: mappedWhy,
+          processSteps: mappedProcess,
+          reviews: mappedReviews,
+          isLiveCmsLoaded: true,
+        });
+      } catch {
+        // Gracefully keep default content if Wix API is unreachable
+      }
+    };
+
+    loadFromWix();
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        loadFromWix();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      active = false;
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, []);
+
+  return <SiteContentContext.Provider value={content}>{children}</SiteContentContext.Provider>;
+}
+
+export function useSiteContent() {
+  return useContext(SiteContentContext);
+}

@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { LOGO_IMAGE, NAV_ITEMS } from '../data/siteData';
+import { NAV_ITEMS } from '../data/siteData';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export function Navbar({ onRequestEstimate }) {
+  const { settings } = useSiteContent();
   const [activeId, setActiveId] = useState('home');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -120,8 +122,8 @@ export function Navbar({ onRequestEstimate }) {
           aria-label="B3 Construction Home"
         >
           <img
-            src={LOGO_IMAGE}
-            alt="B3 Construction"
+            src={settings.logoImage}
+            alt={settings.brandName}
             className="w-[126%] max-w-none h-auto absolute left-[46%] top-[51%] -translate-x-1/2 -translate-y-1/2 mix-blend-lighten brightness-[1.75] contrast-[1.15]"
             referrerPolicy="no-referrer"
           />

@@ -1,9 +1,10 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { HERO_IMAGE } from '../data/siteData';
+import { useSiteContent } from '../context/SiteContentContext';
 import { FallbackImage } from './FallbackImage';
 
 export function HeroSection({ onRequestEstimate, onExploreServices }) {
+  const { settings } = useSiteContent();
   const shouldReduceMotion = useReducedMotion();
 
   const fadeUp = (delay = 0) => ({
@@ -22,7 +23,7 @@ export function HeroSection({ onRequestEstimate, onExploreServices }) {
           {/* Hero Photo: stacked on mobile/tablet, full-bleed background on desktop */}
           <div className="relative w-full h-[250px] sm:h-[340px] md:h-[400px] lg:absolute lg:inset-0 lg:h-full overflow-hidden">
             <FallbackImage
-              src={HERO_IMAGE}
+              src={settings.heroImage}
               alt="Custom black metal building with white roll-up door built by B3 Construction in North Central Texas"
               loading="eager"
               fallbackLabel="B3 Construction Metal Building"
@@ -103,16 +104,16 @@ export function HeroSection({ onRequestEstimate, onExploreServices }) {
                 className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3.5 sm:mb-4 flex items-center gap-3"
               >
                 <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
-                NORTH CENTRAL TEXAS
+                {settings.heroEyebrow}
               </motion.p>
 
               <motion.h1
                 {...fadeUp(0.08)}
                 className="font-display font-bold italic uppercase tracking-[0.01em] leading-[0.98] text-[36px] sm:text-[50px] lg:text-[46px] xl:text-[60px] text-white"
               >
-                <span className="block">YOUR LAND.</span>
-                <span className="block">YOUR VISION.</span>
-                <span className="block text-[#FF6A00]">BUILT BY B3.</span>
+                <span className="block">{settings.heroHeadline1}</span>
+                <span className="block">{settings.heroHeadline2}</span>
+                <span className="block text-[#FF6A00]">{settings.heroHeadline3}</span>
               </motion.h1>
 
               <motion.div
@@ -125,8 +126,7 @@ export function HeroSection({ onRequestEstimate, onExploreServices }) {
                 {...fadeUp(0.18)}
                 className="text-[15px] sm:text-base lg:text-[15px] xl:text-[17px] leading-relaxed text-[#D5D5D5] max-w-[38ch]"
               >
-                Custom metal buildings, ranch improvements and property construction across North
-                Central Texas.
+                {settings.heroSubtitle}
               </motion.p>
 
               <motion.div
@@ -138,7 +138,7 @@ export function HeroSection({ onRequestEstimate, onExploreServices }) {
                   onClick={onRequestEstimate}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#FF6A00] hover:bg-[#FF8126] text-white font-display text-sm sm:text-[15px] font-semibold tracking-[0.12em] uppercase transition-colors duration-200 cursor-pointer"
                 >
-                  <span>REQUEST AN ESTIMATE</span>
+                  <span>{settings.heroPrimaryCta}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -147,7 +147,7 @@ export function HeroSection({ onRequestEstimate, onExploreServices }) {
                   onClick={onExploreServices}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-white/25 hover:border-[#FF6A00] bg-white/[0.04] hover:bg-white/[0.08] text-white font-display text-sm sm:text-[15px] font-semibold tracking-[0.12em] uppercase transition-colors duration-200 cursor-pointer"
                 >
-                  <span>EXPLORE SERVICES</span>
+                  <span>{settings.heroSecondaryCta}</span>
                 </button>
               </motion.div>
             </div>

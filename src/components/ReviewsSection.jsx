@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
-import { REVIEWS } from '../data/siteData';
+import { useSiteContent } from '../context/SiteContentContext';
 import { FallbackImage } from './FallbackImage';
 
 export function ReviewsSection() {
+  const { settings, reviews } = useSiteContent();
   const shouldReduceMotion = useReducedMotion();
   const [visibleCount, setVisibleCount] = useState(3);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -24,7 +25,7 @@ export function ReviewsSection() {
     return () => window.removeEventListener('resize', updateCount);
   }, []);
 
-  const maxIndex = Math.max(0, REVIEWS.length - visibleCount);
+  const maxIndex = Math.max(0, reviews.length - visibleCount);
 
   useEffect(() => {
     setCurrentIndex((prev) => Math.min(prev, maxIndex));
@@ -55,17 +56,17 @@ export function ReviewsSection() {
           >
             <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3 flex items-center gap-3">
               <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
-              CLIENT REVIEWS · SAMPLE MOCKUP
+              {settings.reviewsEyebrow}
             </p>
             <h2 className="font-display font-bold uppercase tracking-tight leading-[1.02] text-[32px] sm:text-[46px] md:text-[52px] lg:text-[60px] text-white text-balance">
-              TRUST BUILT THROUGH <span className="text-[#FF6A00]">EVERY PROJECT.</span>
+              {settings.reviewsTitle}
             </h2>
           </motion.div>
 
           <div className="flex items-center justify-between md:justify-end gap-3 shrink-0 w-full md:w-auto">
             <span className="text-xs font-medium text-[#929292] tabular-nums mr-2">
-              {currentIndex + 1}–{Math.min(currentIndex + visibleCount, REVIEWS.length)} of{' '}
-              {REVIEWS.length}
+              {currentIndex + 1}–{Math.min(currentIndex + visibleCount, reviews.length)} of{' '}
+              {reviews.length}
             </span>
             <button
               type="button"
@@ -93,7 +94,7 @@ export function ReviewsSection() {
             className="flex transition-transform duration-500 ease-out -mx-3"
             style={{ transform: `translate3d(-${translatePct}%, 0, 0)` }}
           >
-            {REVIEWS.map((review) => (
+            {reviews.map((review) => (
               <div key={review.id} className="w-full sm:w-1/2 lg:w-1/3 shrink-0 px-3">
                 <article className="h-full flex flex-col justify-between bg-[#101010] border border-white/[0.14] p-5 sm:p-7 lg:p-8">
                   <div>

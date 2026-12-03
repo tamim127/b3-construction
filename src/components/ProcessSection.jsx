@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { PROCESS_STEPS } from '../data/siteData';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export function ProcessSection() {
+  const { settings, processSteps } = useSiteContent();
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -19,10 +20,10 @@ export function ProcessSection() {
         >
           <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3 flex items-center gap-3">
             <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
-            HOW WE BUILD
+            {settings.processEyebrow}
           </p>
           <h2 className="font-display font-bold uppercase tracking-tight leading-[1.02] text-[32px] sm:text-[46px] md:text-[52px] lg:text-[60px] text-white text-balance">
-            YOUR PROJECT. <span className="text-[#FF6A00]">OUR PROCESS.</span>
+            {settings.processTitle}
           </h2>
         </motion.div>
 
@@ -41,7 +42,7 @@ export function ProcessSection() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-            {PROCESS_STEPS.map((step, index) => (
+            {processSteps.map((step, index) => (
               <motion.article
                 key={step.number}
                 initial={!shouldReduceMotion && { opacity: 0, y: 24 }}

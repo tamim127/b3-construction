@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { CircleCheck, Clock, Mail, MapPin, Phone, Send } from 'lucide-react';
-import { SERVICES } from '../data/siteData';
+import { AlertCircle, CircleCheck, Clock, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
+import { submitEstimateForm } from '../lib/wix';
 
 export function ContactSection({ preselectedService }) {
+  const { settings, services } = useSiteContent();
   const shouldReduceMotion = useReducedMotion();
   const [formState, setFormState] = useState({
     fullName: '',
@@ -14,6 +16,8 @@ export function ContactSection({ preselectedService }) {
     projectDetails: '',
   });
   const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -45,12 +49,31 @@ export function ContactSection({ preselectedService }) {
     return nextErrors;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
-    if (Object.keys(validationErrors).length === 0) {
+    setSubmitError('');
+    if (Object.keys(validationErrors).length !== 0) return;
+
+    setIsSubmitting(true);
+    try {
+      await submitEstimateForm(formState);
       setSubmitted(true);
+      setFormState({
+        fullName: '',
+        email: '',
+        phone: '',
+        projectType: '',
+        projectLocation: '',
+        projectDetails: '',
+      });
+    } catch (err) {
+      setSubmitError(
+        err?.message || 'Unable to submit right now. Please try again or call us directly.'
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -58,6 +81,9 @@ export function ContactSection({ preselectedService }) {
     setFormState((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+    if (submitError) {
+      setSubmitError('');
     }
     if (submitted) {
       setSubmitted(false);
@@ -80,19 +106,18 @@ export function ContactSection({ preselectedService }) {
           >
             <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-4 flex items-center gap-3">
               <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
-              GET STARTED
+              {settings.contactEyebrow}
             </p>
 
             <h2 className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[32px] sm:text-[46px] md:text-[52px] lg:text-[58px] text-white text-balance">
-              READY TO BUILD <span className="text-[#FF6A00]">YOUR NEXT PROJECT?</span>
+              {settings.contactTitle}
             </h2>
 
             <p className="mt-5 text-[15px] sm:text-base leading-relaxed text-[#D5D5D5] max-w-[48ch]">
-              Tell us about your project and let our team help you take the next step.
+              {settings.contactSubtitle}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#929292] max-w-[48ch]">
-              Share your target dimensions, building category, and property location to discuss site
-              requirements, timelines, and custom options.
+              {settings.contactNote}
             </p>
 
             <div className="mt-8 pt-7 border-t border-white/[0.16]">
@@ -102,21 +127,19 @@ export function ContactSection({ preselectedService }) {
               <ul className="space-y-4 text-sm text-[#D5D5D5]">
                 <li className="flex items-start gap-3.5">
                   <Phone className="w-4 h-4 text-[#FF6A00] mt-0.5 shrink-0" aria-hidden="true" />
-                  <span>(555) 019-2834 · Placeholder Contact Phone</span>
+                  <span>{settings.contactPhone}</span>
                 </li>
                 <li className="flex items-start gap-3.5">
                   <Mail className="w-4 h-4 text-[#FF6A00] mt-0.5 shrink-0" aria-hidden="true" />
-                  <span className="break-all sm:break-normal">
-                    estimates@b3construction-placeholder.example
-                  </span>
+                  <span className="break-all sm:break-normal">{settings.contactEmail}</span>
                 </li>
                 <li className="flex items-start gap-3.5">
                   <MapPin className="w-4 h-4 text-[#FF6A00] mt-0.5 shrink-0" aria-hidden="true" />
-                  <span>[Business Address Placeholder, City, State ZIP]</span>
+                  <span>{settings.contactAddress}</span>
                 </li>
                 <li className="flex items-start gap-3.5">
                   <Clock className="w-4 h-4 text-[#FF6A00] mt-0.5 shrink-0" aria-hidden="true" />
-                  <span>Mon – Fri: 7:00 AM – 5:00 PM · Placeholder Hours</span>
+                  <span>{settings.contactHours}</span>
                 </li>
               </ul>
             </div>
@@ -145,14 +168,22 @@ export function ContactSection({ preselectedService }) {
               >
                 <CircleCheck className="w-5 h-5 text-[#FF6A00] shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="text-sm">
-                  <p className="font-semibold text-white">Front-End Demo Submission Validated</p>
+                  <p className="font-semibold text-white">Estimate Request Received</p>
                   <p className="mt-1 text-[#D5D5D5]">
-                    Thank you, {formState.fullName}. Your sample estimate request for{' '}
-                    <span className="text-white font-medium">{formState.projectType}</span> passed
-                    validation. Note: This is a front-end mockup form and no real inquiry was
-                    transmitted to a server.
+                    Thank you! Your estimate request has been saved to our team&apos;s CRM and an
+                    email notification has been triggered. We&apos;ll follow up shortly.
                   </p>
                 </div>
+              </div>
+            )}
+
+            {submitError && (
+              <div
+                role="alert"
+                className="mb-6 p-4 bg-[#101010] border border-red-500/80 flex items-start gap-3"
+              >
+                <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="text-sm text-red-200">{submitError}</p>
               </div>
             )}
 
@@ -236,7 +267,7 @@ export function ContactSection({ preselectedService }) {
                     <option value="" className="bg-[#101010] text-[#929292]">
                       Select a service category
                     </option>
-                    {SERVICES.map((service) => (
+                    {services.map((service) => (
                       <option
                         key={service.id}
                         value={service.shortLabel}
@@ -300,10 +331,20 @@ export function ContactSection({ preselectedService }) {
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#FF6A00] hover:bg-[#FF8126] text-white font-display text-[15px] font-semibold tracking-[0.12em] uppercase whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                  disabled={isSubmitting}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#FF6A00] hover:bg-[#FF8126] disabled:opacity-60 disabled:cursor-not-allowed text-white font-display text-[15px] font-semibold tracking-[0.12em] uppercase whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                 >
-                  <span>SUBMIT PROJECT REQUEST</span>
-                  <Send className="w-4 h-4" aria-hidden="true" />
+                  {isSubmitting ? (
+                    <>
+                      <span>SENDING REQUEST...</span>
+                      <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                    </>
+                  ) : (
+                    <>
+                      <span>SUBMIT PROJECT REQUEST</span>
+                      <Send className="w-4 h-4" aria-hidden="true" />
+                    </>
+                  )}
                 </button>
               </div>
             </form>

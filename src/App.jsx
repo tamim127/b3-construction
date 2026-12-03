@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { SiteContentProvider } from './context/SiteContentContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
@@ -27,25 +28,27 @@ export function App() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#101010] text-white flex flex-col">
-        <Navbar onRequestEstimate={() => scrollToSection('contact')} />
-        <main className="flex-1">
-          <HeroSection
-            onRequestEstimate={() => scrollToSection('contact')}
-            onExploreServices={() => scrollToSection('services')}
-          />
-          <ServicesSection onSelectService={handleSelectService} />
-          <AboutSection onDiscoverClick={() => scrollToSection('why-us')} />
-          <WhyChooseSection />
-          <ProjectsSection />
-          <ProcessSection />
-          <ReviewsSection />
-          <ContactSection preselectedService={preselectedService} />
-        </main>
-        <Footer onSelectService={handleSelectService} />
-      </div>
-    </MotionConfig>
+    <SiteContentProvider>
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen bg-[#101010] text-white flex flex-col">
+          <Navbar onRequestEstimate={() => scrollToSection('contact')} />
+          <main className="flex-1">
+            <HeroSection
+              onRequestEstimate={() => scrollToSection('contact')}
+              onExploreServices={() => scrollToSection('services')}
+            />
+            <ServicesSection onSelectService={handleSelectService} />
+            <AboutSection onDiscoverClick={() => scrollToSection('why-us')} />
+            <WhyChooseSection />
+            <ProjectsSection />
+            <ProcessSection />
+            <ReviewsSection />
+            <ContactSection preselectedService={preselectedService} />
+          </main>
+          <Footer onSelectService={handleSelectService} />
+        </div>
+      </MotionConfig>
+    </SiteContentProvider>
   );
 }
 

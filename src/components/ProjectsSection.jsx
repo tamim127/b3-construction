@@ -12,12 +12,8 @@ import {
   Video,
   X,
 } from 'lucide-react';
-import { PROJECT_CATEGORIES, PROJECTS } from '../data/siteData';
+import { useSiteContent } from '../context/SiteContentContext';
 import { FallbackImage } from './FallbackImage';
-
-const ROW_1_PROJECTS = PROJECTS.filter((p) => p.row === 1);
-const ROW_2_PROJECTS = PROJECTS.filter((p) => p.row === 2);
-const ROW_3_PROJECTS = PROJECTS.filter((p) => p.row === 3);
 
 function MarqueeRow({ items, trackClass, onSelectProject }) {
   const repeated = [...items, ...items, ...items, ...items];
@@ -58,10 +54,10 @@ function MarqueeRow({ items, trackClass, onSelectProject }) {
   );
 }
 
-function ProjectMediaGallery({ onSelectProject }) {
+function ProjectMediaGallery({ projects, onSelectProject }) {
   const [mediaFilter, setMediaFilter] = useState('all');
 
-  const mediaItems = PROJECTS.flatMap((project) => [
+  const mediaItems = projects.flatMap((project) => [
     {
       id: `${project.id}-photo`,
       type: 'photo',
@@ -187,11 +183,16 @@ function ProjectMediaGallery({ onSelectProject }) {
 }
 
 export function ProjectsSection() {
+  const { settings, projects, projectCategories } = useSiteContent();
   const shouldReduceMotion = useReducedMotion();
   const [selectedProject, setSelectedProject] = useState(null);
   const [isArchiveOpen, setIsArchiveOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState('All');
   const [isPaused, setIsPaused] = useState(false);
+
+  const row1Projects = projects.filter((p) => p.row === 1);
+  const row2Projects = projects.filter((p) => p.row === 2);
+  const row3Projects = projects.filter((p) => p.row === 3);
 
   const isModalOpen = selectedProject !== null || isArchiveOpen;
 
@@ -209,11 +210,11 @@ export function ProjectsSection() {
           setIsArchiveOpen(false);
         }
       } else if (selectedProject && e.key === 'ArrowRight') {
-        const idx = PROJECTS.findIndex((p) => p.id === selectedProject.id);
-        setSelectedProject(PROJECTS[(idx + 1) % PROJECTS.length]);
+        const idx = projects.findIndex((p) => p.id === selectedProject.id);
+        setSelectedProject(projects[(idx + 1) % projects.length]);
       } else if (selectedProject && e.key === 'ArrowLeft') {
-        const idx = PROJECTS.findIndex((p) => p.id === selectedProject.id);
-        setSelectedProject(PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length]);
+        const idx = projects.findIndex((p) => p.id === selectedProject.id);
+        setSelectedProject(projects[(idx - 1 + projects.length) % projects.length]);
       }
     };
 
@@ -222,18 +223,20 @@ export function ProjectsSection() {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isModalOpen, selectedProject, isArchiveOpen]);
+  }, [isModalOpen, selectedProject, isArchiveOpen, projects]);
 
   const stepProject = (delta) => {
-    if (!selectedProject) return;
-    const idx = (PROJECTS.findIndex((p) => p.id === selectedProject.id) + delta + PROJECTS.length) % PROJECTS.length;
-    setSelectedProject(PROJECTS[idx]);
+    if (!selectedProject || projects.length === 0) return;
+    const idx =
+      (projects.findIndex((p) => p.id === selectedProject.id) + delta + projects.length) %
+      projects.length;
+    setSelectedProject(projects[idx]);
   };
 
   const filteredProjects =
     activeCategory === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === activeCategory);
+      ? projects
+      : projects.filter((project) => project.category === activeCategory);
 
   return (
     <section
@@ -249,18 +252,16 @@ export function ProjectsSection() {
         >
           <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3 flex items-center gap-3">
             <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
-            OUR WORK
+            {settings.projectsEyebrow}
           </p>
           <h2 className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[34px] sm:text-[48px] md:text-[54px] lg:text-[62px] text-white text-balance">
-            BUILT WITH <span className="text-[#FF6A00]">PURPOSE.</span>
-            <br />
-            BUILT TO LAST.
+            {settings.projectsTitle}
           </h2>
         </motion.div>
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
           <p className="text-xs sm:text-sm text-[#D5D5D5]">
-            Sample showcase gallery · Hover to pause · Select any build for specs
+            {settings.projectsSubtitle}
           </p>
           <button
             type="button"
@@ -288,23 +289,23 @@ export function ProjectsSection() {
         }`}
       >
         <MarqueeRow
-          items={ROW_1_PROJECTS}
+          items={row1Projects.length > 0 ? row1Projects : projects}
           trackClass="marquee-track-ltr"
           onSelectProject={setSelectedProject}
         />
         <MarqueeRow
-          items={ROW_2_PROJECTS}
+          items={row2Projects.length > 0 ? row2Projects : projects}
           trackClass="marquee-track-rtl"
           onSelectProject={setSelectedProject}
         />
         <MarqueeRow
-          items={ROW_3_PROJECTS}
+          items={row3Projects.length > 0 ? row3Projects : projects}
           trackClass="marquee-track-ltr-slow"
           onSelectProject={setSelectedProject}
         />
       </div>
 
-      <ProjectMediaGallery onSelectProject={setSelectedProject} />
+      <ProjectMediaGallery projects={projects} onSelectProject={setSelectedProject} />
 
       <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 mt-12 lg:mt-14 flex justify-center">
         <button
@@ -490,7 +491,7 @@ export function ProjectsSection() {
               </div>
 
               <div className="px-6 py-3.5 bg-[#141414] border-b border-white/[0.1] flex items-center gap-2 overflow-x-auto">
-                {PROJECT_CATEGORIES.map((category) => (
+                {projectCategories.map((category) => (
                   <button
                     key={category}
                     type="button"

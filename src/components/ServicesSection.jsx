@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { SERVICES } from '../data/siteData';
+import { useSiteContent } from '../context/SiteContentContext';
 import { FallbackImage } from './FallbackImage';
 
 function ServiceCard({ service, index, onSelect, shouldReduceMotion }) {
@@ -66,6 +66,7 @@ function ServiceCard({ service, index, onSelect, shouldReduceMotion }) {
 }
 
 export function ServicesSection({ onSelectService }) {
+  const { settings, services } = useSiteContent();
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -82,10 +83,10 @@ export function ServicesSection({ onSelectService }) {
         >
           <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3 flex items-center gap-3">
             <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
-            FEATURED SERVICES
+            {settings.servicesEyebrow}
           </p>
           <h2 className="font-display font-bold uppercase tracking-tight leading-[1.02] text-[32px] sm:text-[44px] md:text-[50px] lg:text-[58px] text-white text-balance">
-            SPECIALIZED <span className="text-[#FF6A00]">BUILDING</span> SOLUTIONS
+            {settings.servicesTitle}
           </h2>
         </motion.div>
 
@@ -96,14 +97,13 @@ export function ServicesSection({ onSelectService }) {
           transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-[44ch] text-sm sm:text-[15px] leading-relaxed text-[#D5D5D5]"
         >
-          From ranch working facilities to clear-span steel buildings and complete site preparation,
-          select any discipline below to request a tailored estimate.
+          {settings.servicesSubtitle}
         </motion.p>
       </div>
 
       <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-4">
-          {SERVICES.map((service, index) => (
+          {services.map((service, index) => (
             <ServiceCard
               key={service.id}
               service={service}

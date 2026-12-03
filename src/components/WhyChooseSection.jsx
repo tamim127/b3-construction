@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Compass, Hammer, Handshake, HardHat, Ruler, ShieldCheck } from 'lucide-react';
-import { WHY_CHOOSE_ITEMS } from '../data/siteData';
+import { useSiteContent } from '../context/SiteContentContext';
 
 const ICON_MAP = {
   hammer: Hammer,
@@ -12,6 +12,7 @@ const ICON_MAP = {
 };
 
 export function WhyChooseSection() {
+  const { settings, whyChooseItems } = useSiteContent();
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -29,10 +30,10 @@ export function WhyChooseSection() {
           >
             <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3 flex items-center gap-3">
               <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
-              THE B3 STANDARD
+              {settings.whyEyebrow}
             </p>
             <h2 className="font-display font-bold uppercase tracking-tight leading-[1.02] text-[32px] sm:text-[46px] md:text-[52px] lg:text-[60px] text-white text-balance">
-              WHY CHOOSE <span className="text-[#FF6A00]">B3 CONSTRUCTION?</span>
+              {settings.whyTitle}
             </h2>
           </motion.div>
 
@@ -43,14 +44,13 @@ export function WhyChooseSection() {
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-[44ch] text-sm sm:text-[15px] leading-relaxed text-[#D5D5D5]"
           >
-            Six core commitments guide how we plan, fabricate, grade, and deliver every project on
-            your property.
+            {settings.whySubtitle}
           </motion.p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-          {WHY_CHOOSE_ITEMS.map((item, index) => {
-            const IconComponent = ICON_MAP[item.iconName];
+          {whyChooseItems.map((item, index) => {
+            const IconComponent = ICON_MAP[item.iconName] || Hammer;
             return (
               <motion.article
                 key={item.id}
