@@ -1,13 +1,47 @@
-import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
+import { ArrowLeftRight, ArrowRight } from 'lucide-react';
 import { useSiteContent } from '../context/SiteContentContext';
 import { FallbackImage } from './FallbackImage';
 
 export function AboutSection({ onDiscoverClick }) {
   const { settings } = useSiteContent();
   const sectionRef = useRef(null);
+  const [isSwapped, setIsSwapped] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+
+  const crewPhoto = {
+    id: 'crew',
+    src: settings.aboutImage,
+    alt: 'B3 Construction crew standing in front of company work trucks and equipment',
+    fallbackLabel: 'B3 Construction Crew',
+    badgeTitle: 'THE B3 CREW',
+    caption: 'Our Field Crew · Built on Craftsmanship',
+  };
+
+  const familyPhoto = {
+    id: 'family',
+    src: settings.aboutSecondaryImage,
+    alt: settings.aboutSecondaryCaption || 'B3 Construction Family',
+    fallbackLabel: 'B3 Family',
+    badgeTitle: 'OUR ROOTS',
+    caption: settings.aboutSecondaryCaption || 'Family-Owned & Operated · North Central Texas',
+  };
+
+  const hasSecondary = Boolean(settings.aboutSecondaryImage);
+  const mainPhoto = hasSecondary && isSwapped ? familyPhoto : crewPhoto;
+  const insetPhoto = hasSecondary && isSwapped ? crewPhoto : familyPhoto;
+
+  const toggleSwap = () => {
+    if (!hasSecondary) return;
+    setIsSwapped((prev) => !prev);
+  };
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'end start'],
@@ -126,57 +160,125 @@ export function AboutSection({ onDiscoverClick }) {
               transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
               className="absolute inset-0 overflow-hidden bg-[#101010] border border-white/[0.16]"
             >
-              <motion.div style={{ y: imageY }} className="w-full h-[112%] -mt-[6%]">
-                <FallbackImage
-                  src={settings.aboutImage}
-                  alt="B3 Construction crew standing in front of company work trucks and equipment"
-                  loading="eager"
-                  fallbackLabel="B3 Construction Crew"
-                  className="w-full h-full object-cover object-center"
-                />
+              <motion.div style={{ y: imageY }} className="relative w-full h-[112%] -mt-[6%]">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.div
+                    key={mainPhoto.id}
+                    initial={
+                      shouldReduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 0.72, x: '26%', y: '26%' }
+                    }
+                    animate={{ opacity: 1, scale: 1, x: '0%', y: '0%' }}
+                    exit={
+                      shouldReduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 0.55, x: '30%', y: '30%' }
+                    }
+                    transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 w-full h-full"
+                  >
+                    <FallbackImage
+                      src={mainPhoto.src}
+                      alt={mainPhoto.alt}
+                      loading="eager"
+                      fallbackLabel={mainPhoto.fallbackLabel}
+                      className="w-full h-full object-cover object-[center_22%]"
+                    />
+                  </motion.div>
+                </AnimatePresence>
               </motion.div>
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#101010]/65 via-transparent to-transparent pointer-events-none"
+                className="absolute inset-0 bg-gradient-to-t from-[#101010]/70 via-transparent to-transparent pointer-events-none"
               />
-              {settings.aboutSecondaryImage && (
-                <div className="hidden sm:block absolute bottom-4 right-4 z-20 w-44 md:w-48 bg-[#101010]/95 border border-white/25 p-1.5 shadow-2xl">
-                  <div className="aspect-square overflow-hidden bg-[#171717]">
-                    <FallbackImage
-                      src={settings.aboutSecondaryImage}
-                      alt={settings.aboutSecondaryCaption || 'B3 Construction Family'}
-                      loading="lazy"
-                      fallbackLabel="B3 Family"
-                      className="w-full h-full object-cover object-center"
-                    />
+              {hasSecondary && (
+                <motion.button
+                  type="button"
+                  onClick={toggleSwap}
+                  whileHover={shouldReduceMotion ? undefined : { scale: 1.03, y: -2 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                  aria-label={`Swap main photo to ${insetPhoto.fallbackLabel}`}
+                  className="hidden sm:block group absolute bottom-4 right-4 z-20 w-44 md:w-48 bg-[#101010]/95 border border-white/25 hover:border-[#FF6A00] p-1.5 shadow-2xl text-left transition-colors duration-300 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF6A00]"
+                >
+                  <div className="relative aspect-square overflow-hidden bg-[#171717]">
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      <motion.div
+                        key={insetPhoto.id}
+                        initial={
+                          shouldReduceMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, scale: 1.32, x: '-22%', y: '-22%' }
+                        }
+                        animate={{ opacity: 1, scale: 1, x: '0%', y: '0%' }}
+                        exit={
+                          shouldReduceMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, scale: 1.28, x: '-18%', y: '-18%' }
+                        }
+                        transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute inset-0 w-full h-full"
+                      >
+                        <FallbackImage
+                          src={insetPhoto.src}
+                          alt={insetPhoto.alt}
+                          loading="lazy"
+                          fallbackLabel={insetPhoto.fallbackLabel}
+                          className="w-full h-full object-cover object-[center_22%] transition-transform duration-500 ease-out group-hover:scale-105"
+                        />
+                      </motion.div>
+                    </AnimatePresence>
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-2 right-2 z-10 inline-flex items-center justify-center w-7 h-7 bg-black/70 border border-white/20 text-white group-hover:bg-[#FF6A00] group-hover:border-[#FF6A00] transition-colors duration-200"
+                    >
+                      <ArrowLeftRight className="w-3.5 h-3.5" />
+                    </span>
                   </div>
                   <p className="mt-1.5 px-1 pb-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FF6A00] text-center leading-tight">
-                    {settings.aboutSecondaryCaption || 'Family-Owned & Operated'}
+                    {insetPhoto.caption}
                   </p>
-                </div>
+                </motion.button>
               )}
             </motion.div>
           </div>
-          {settings.aboutSecondaryImage && (
-            <div className="sm:hidden bg-[#101010] border border-white/15 p-3 flex items-center gap-4">
-              <div className="w-20 h-20 shrink-0 overflow-hidden bg-[#171717] border border-white/15">
-                <FallbackImage
-                  src={settings.aboutSecondaryImage}
-                  alt={settings.aboutSecondaryCaption || 'B3 Construction Family'}
-                  loading="lazy"
-                  fallbackLabel="B3 Family"
-                  className="w-full h-full object-cover object-center"
-                />
+          {hasSecondary && (
+            <button
+              type="button"
+              onClick={toggleSwap}
+              aria-label={`Swap main photo to ${insetPhoto.fallbackLabel}`}
+              className="sm:hidden w-full bg-[#101010] border border-white/15 hover:border-[#FF6A00] active:scale-[0.99] p-3 flex items-center gap-4 text-left transition-all cursor-pointer"
+            >
+              <div className="relative w-20 h-20 shrink-0 overflow-hidden bg-[#171717] border border-white/15">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.div
+                    key={insetPhoto.id}
+                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.25 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 w-full h-full"
+                  >
+                    <FallbackImage
+                      src={insetPhoto.src}
+                      alt={insetPhoto.alt}
+                      loading="lazy"
+                      fallbackLabel={insetPhoto.fallbackLabel}
+                      className="w-full h-full object-cover object-[center_22%]"
+                    />
+                  </motion.div>
+                </AnimatePresence>
               </div>
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF6A00]">
-                  OUR ROOTS
+              <div className="flex-1 min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF6A00] flex items-center gap-1.5">
+                  <span>{insetPhoto.badgeTitle}</span>
+                  <ArrowLeftRight className="w-3 h-3" aria-hidden="true" />
                 </p>
                 <p className="mt-1 text-xs font-medium text-[#D5D5D5] leading-relaxed">
-                  {settings.aboutSecondaryCaption || 'Family-Owned & Operated · North Central Texas'}
+                  {insetPhoto.caption}
                 </p>
               </div>
-            </div>
+            </button>
           )}
         </div>
       </div>
