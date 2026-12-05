@@ -30,13 +30,10 @@ export function App() {
   return (
     <SiteContentProvider>
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen bg-[#101010] text-white flex flex-col">
+        <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#101010] text-white flex flex-col">
           <Navbar onRequestEstimate={() => scrollToSection('contact')} />
-          <main className="flex-1">
-            <HeroSection
-              onRequestEstimate={() => scrollToSection('contact')}
-              onExploreServices={() => scrollToSection('services')}
-            />
+          <main className="flex-1 w-full min-w-0 overflow-x-clip">
+            <HeroSection onRequestEstimate={() => scrollToSection('contact')} />
             <ServicesSection onSelectService={handleSelectService} />
             <AboutSection onDiscoverClick={() => scrollToSection('why-us')} />
             <WhyChooseSection />
