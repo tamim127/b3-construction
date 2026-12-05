@@ -118,21 +118,21 @@
   .marquee-track-ltr {
     will-change: transform;
     width: max-content;
-    animation: 44s linear infinite marquee-ltr;
+    animation: 92s linear infinite marquee-ltr;
     display: flex;
   }
 
   .marquee-track-rtl {
     will-change: transform;
     width: max-content;
-    animation: 48s linear infinite marquee-rtl;
+    animation: 98s linear infinite marquee-rtl;
     display: flex;
   }
 
   .marquee-track-ltr-slow {
     will-change: transform;
     width: max-content;
-    animation: 52s linear infinite marquee-ltr;
+    animation: 106s linear infinite marquee-ltr;
     display: flex;
   }
 

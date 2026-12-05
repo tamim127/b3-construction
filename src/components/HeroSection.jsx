@@ -497,14 +497,14 @@ function DiagonalLightStreaksLayer() {
   );
 }
 
-function RequestEstimateButton({ onClick, className = '' }) {
+function RequestEstimateButton({ label = 'REQUEST AN ESTIMATE', onClick, className = '' }) {
   return (
     <button
       type="button"
       onClick={onClick}
       className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-5 sm:px-6 py-2.5 border border-[#FF7900] bg-black/60 hover:bg-[#FF7900] active:bg-[#FF7900]/90 text-white font-nav-condensed text-[15px] sm:text-[16px] lg:text-[clamp(14px,0.95vw,19px)] font-medium tracking-[0.07em] uppercase rounded-none whitespace-nowrap transition-colors duration-200 cursor-pointer ${className}`}
     >
-      <span>REQUEST AN ESTIMATE</span>
+      <span>{label}</span>
       <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
     </button>
   );
@@ -557,7 +557,7 @@ export function HeroSection({ onRequestEstimate }) {
             </p>
 
             <div className="mt-6">
-              <RequestEstimateButton onClick={onRequestEstimate} />
+              <RequestEstimateButton label={settings.heroPrimaryCta} onClick={onRequestEstimate} />
             </div>
           </div>
 
@@ -634,20 +634,14 @@ export function HeroSection({ onRequestEstimate }) {
 
             <motion.p
               {...fadeUp(0.18)}
-              className="font-body text-[clamp(1rem,1.35vw,1.95rem)] leading-[1.46] text-[#EAEAEA] max-w-[34ch]"
+              className="font-body text-[clamp(1rem,1.35vw,1.95rem)] leading-[1.46] text-[#EAEAEA] max-w-[27ch] whitespace-pre-line"
             >
-              Custom metal buildings, ranch
-              <br />
-              improvements and property
-              <br />
-              construction across
-              <br />
-              North Central Texas.
+              {settings.heroSubtitle}
             </motion.p>
 
             {/* Desktop Outlined Request an Estimate CTA */}
             <motion.div {...fadeUp(0.24)} className="mt-6 lg:mt-[clamp(24px,2.4vh,32px)]">
-              <RequestEstimateButton onClick={onRequestEstimate} />
+              <RequestEstimateButton label={settings.heroPrimaryCta} onClick={onRequestEstimate} />
             </motion.div>
           </div>
         </div>

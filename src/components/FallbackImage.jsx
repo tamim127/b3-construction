@@ -1,8 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { HardHat } from 'lucide-react';
 
 export function FallbackImage({ src, alt, className = '', loading = 'lazy', fallbackLabel }) {
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [src]);
 
   if (hasError || !src) {
     return (

@@ -175,28 +175,28 @@ export function Footer({ onSelectService }) {
             <ul className="space-y-3 text-sm text-[#929292]">
               <li>
                 <span className="block text-xs uppercase tracking-wider text-[#D5D5D5]">Phone</span>
-                (555) 019-2834 (Placeholder)
+                {settings.contactPhone}
               </li>
               <li>
                 <span className="block text-xs uppercase tracking-wider text-[#D5D5D5]">Email</span>
-                estimates@b3construction-placeholder.example
+                <span className="break-all sm:break-normal">{settings.contactEmail}</span>
               </li>
               <li>
                 <span className="block text-xs uppercase tracking-wider text-[#D5D5D5]">
                   Business Address
                 </span>
-                [Address Placeholder, City, State ZIP]
+                {settings.contactAddress}
               </li>
               <li>
                 <span className="block text-xs uppercase tracking-wider text-[#D5D5D5]">Hours</span>
-                Mon – Fri: 7:00 AM – 5:00 PM
+                {settings.contactHours}
               </li>
             </ul>
           </div>
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#929292]">
-          <p>© {new Date().getFullYear()} B3 Construction. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {settings.brandName}. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <button
               type="button"
@@ -252,9 +252,7 @@ export function Footer({ onSelectService }) {
                 </button>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-[#D5D5D5]">
-                {legalModal === 'privacy'
-                  ? 'This website serves as a front-end showcase for B3 Construction. Project inquiry fields are validated locally in your browser for demonstration purposes and are not stored or transmitted to an external server.'
-                  : 'All project concepts, dimensions, sample reviews, and placeholder contact details shown on this homepage are illustrative demonstrations intended to present B3 Construction capabilities prior to final deployment.'}
+                {legalModal === 'privacy' ? settings.privacyPolicyText : settings.termsText}
               </p>
             </motion.div>
           </motion.div>

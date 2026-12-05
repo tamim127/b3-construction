@@ -143,27 +143,36 @@ async function wixVisitorFetch(url, options = {}) {
 }
 
 export async function queryCollection(dataCollectionId, limit = 100) {
-  const res = await wixVisitorFetch('https://www.wixapis.com/wix-data/v2/items/query', {
-    method: 'POST',
-    body: JSON.stringify({
-      dataCollectionId,
-      query: {
-        paging: { limit },
-      },
-    }),
-  });
+  const allItems = [];
+  let offset = 0;
 
-  if (!res.ok) {
-    throw new Error(`Failed to query ${dataCollectionId} (${res.status})`);
+  while (offset < 500) {
+    const res = await wixVisitorFetch('https://www.wixapis.com/wix-data/v2/items/query', {
+      method: 'POST',
+      body: JSON.stringify({
+        dataCollectionId,
+        query: {
+          paging: { limit, offset },
+        },
+      }),
+    });
+
+    if (!res.ok) {
+      throw new Error(`Failed to query ${dataCollectionId} (${res.status})`);
+    }
+
+    const json = await res.json();
+    const batch = (json.dataItems || []).map((item) => ({
+      _id: item.id,
+      ...(item.data || {}),
+    }));
+    allItems.push(...batch);
+
+    if (batch.length < limit) break;
+    offset += batch.length;
   }
 
-  const json = await res.json();
-  const items = (json.dataItems || []).map((item) => ({
-    _id: item.id,
-    ...(item.data || {}),
-  }));
-
-  return items.sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+  return allItems.sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
 }
 
 export async function fetchAllCmsContent() {

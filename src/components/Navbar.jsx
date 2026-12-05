@@ -138,7 +138,7 @@ export function Navbar({ onRequestEstimate }) {
             onClick={onRequestEstimate}
             className="hidden lg:inline-flex items-center justify-center gap-1.5 px-4 lg:px-[clamp(14px,1.1vw,24px)] py-1.5 lg:py-[clamp(6px,0.45vw,11px)] border border-[#FF7900] bg-black/50 hover:bg-[#FF7900] text-white font-nav-condensed text-[14px] lg:text-[clamp(13px,0.9vw,19px)] font-medium tracking-[0.06em] uppercase whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer"
           >
-            <span>REQUEST AN ESTIMATE</span>
+            <span>{settings.heroPrimaryCta}</span>
             <span aria-hidden="true" className="text-white/90 font-normal">
               &gt;
             </span>

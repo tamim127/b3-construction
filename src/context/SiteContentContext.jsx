@@ -35,12 +35,15 @@ const DEFAULT_SETTINGS = {
   aboutParagraph2:
     'Our customer-focused team works directly with property owners, ranch operators, and commercial clients to deliver practical, long-lasting building solutions—balancing heavy-duty materials, clean architectural finishes, and attentive jobsite follow-through.',
   aboutImage: ABOUT_IMAGE,
+  aboutSecondaryImage: '',
+  aboutSecondaryCaption: 'Family-Owned & Operated · North Central Texas',
   aboutPillar1Title: 'STRUCTURAL STEEL',
   aboutPillar1Desc: 'Heavy-gauge framing built for real-world load and weather demands.',
   aboutPillar2Title: 'TURNKEY SITE PREP',
   aboutPillar2Desc: 'Clearing, pad grading, and entrance access coordinated under one roof.',
   aboutPillar3Title: 'DIRECT COMMUNICATION',
   aboutPillar3Desc: 'Straightforward scopes, clean jobsites, and responsive project updates.',
+  aboutCtaLabel: 'DISCOVER OUR COMPANY',
   whyEyebrow: 'THE B3 STANDARD',
   whyTitle: 'WHY CHOOSE B3 CONSTRUCTION?',
   whySubtitle:
@@ -48,10 +51,16 @@ const DEFAULT_SETTINGS = {
   projectsEyebrow: 'OUR WORK',
   projectsTitle: 'BUILT WITH PURPOSE. BUILT TO LAST.',
   projectsSubtitle: 'Project showcase gallery · Hover to pause · Select any build for specs',
+  projectsCtaLabel: 'EXPLORE ALL PROJECTS',
+  mediaEyebrow: 'PROJECT MEDIA',
+  mediaTitle: 'PICTURES & VIDEO.',
+  mediaSubtitle:
+    'Browse project photography now, with room for jobsite walkthroughs and final-build videos as your portfolio grows.',
   processEyebrow: 'HOW WE BUILD',
   processTitle: 'YOUR PROJECT. OUR PROCESS.',
   reviewsEyebrow: 'CLIENT REVIEWS',
   reviewsTitle: 'TRUST BUILT THROUGH EVERY PROJECT.',
+  reviewBadgeLabel: 'Verified Client',
   contactEyebrow: 'GET STARTED',
   contactTitle: 'READY TO BUILD YOUR NEXT PROJECT?',
   contactSubtitle: 'Tell us about your project and let our team help you take the next step.',
@@ -64,6 +73,10 @@ const DEFAULT_SETTINGS = {
   footerTagline: 'BUILT FOR STRENGTH · ENGINEERED TO ENDURE',
   footerDescription:
     'Delivering quality metal buildings, custom structures, ranch facilities, entrance gates, and site preparation built to last.',
+  privacyPolicyText:
+    'Information submitted through the B3 Construction estimate request form is securely processed via Wix CRM solely to respond to your project inquiry and provide construction estimates.',
+  termsText:
+    'Project specifications, timelines, and site estimates provided through this website are subject to on-site evaluation and formal project agreement with B3 Construction.',
 };
 
 const DEFAULT_VALUE = {
@@ -96,6 +109,10 @@ export function SiteContentProvider({ children }) {
           logoImage: resolveWixImageUrl(cms.settings?.logoImage, DEFAULT_SETTINGS.logoImage),
           heroImage: resolveWixImageUrl(cms.settings?.heroImage, DEFAULT_SETTINGS.heroImage),
           aboutImage: resolveWixImageUrl(cms.settings?.aboutImage, DEFAULT_SETTINGS.aboutImage),
+          aboutSecondaryImage: resolveWixImageUrl(
+            cms.settings?.aboutSecondaryImage,
+            DEFAULT_SETTINGS.aboutSecondaryImage,
+          ),
         };
 
         const mappedServices =

@@ -104,7 +104,7 @@ export function AboutSection({ onDiscoverClick }) {
                 onClick={onDiscoverClick}
                 className="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-[#FF6A00] hover:bg-[#FF8126] text-white font-display text-sm sm:text-[15px] font-semibold tracking-[0.12em] uppercase whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
               >
-                <span>DISCOVER OUR COMPANY</span>
+                <span>{settings.aboutCtaLabel}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </motion.div>
@@ -129,18 +129,55 @@ export function AboutSection({ onDiscoverClick }) {
               <motion.div style={{ y: imageY }} className="w-full h-[112%] -mt-[6%]">
                 <FallbackImage
                   src={settings.aboutImage}
-                  alt="Red-iron structural steel I-beams, bolted connections, and poured concrete slab inside a newly framed building"
+                  alt="B3 Construction crew standing in front of company work trucks and equipment"
                   loading="eager"
-                  fallbackLabel="Structural Steel Craftsmanship"
+                  fallbackLabel="B3 Construction Crew"
                   className="w-full h-full object-cover object-center"
                 />
               </motion.div>
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#101010]/55 via-transparent to-transparent pointer-events-none"
+                className="absolute inset-0 bg-gradient-to-t from-[#101010]/65 via-transparent to-transparent pointer-events-none"
               />
+              {settings.aboutSecondaryImage && (
+                <div className="hidden sm:block absolute bottom-4 right-4 z-20 w-44 md:w-48 bg-[#101010]/95 border border-white/25 p-1.5 shadow-2xl">
+                  <div className="aspect-square overflow-hidden bg-[#171717]">
+                    <FallbackImage
+                      src={settings.aboutSecondaryImage}
+                      alt={settings.aboutSecondaryCaption || 'B3 Construction Family'}
+                      loading="lazy"
+                      fallbackLabel="B3 Family"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                  <p className="mt-1.5 px-1 pb-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FF6A00] text-center leading-tight">
+                    {settings.aboutSecondaryCaption || 'Family-Owned & Operated'}
+                  </p>
+                </div>
+              )}
             </motion.div>
           </div>
+          {settings.aboutSecondaryImage && (
+            <div className="sm:hidden bg-[#101010] border border-white/15 p-3 flex items-center gap-4">
+              <div className="w-20 h-20 shrink-0 overflow-hidden bg-[#171717] border border-white/15">
+                <FallbackImage
+                  src={settings.aboutSecondaryImage}
+                  alt={settings.aboutSecondaryCaption || 'B3 Construction Family'}
+                  loading="lazy"
+                  fallbackLabel="B3 Family"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF6A00]">
+                  OUR ROOTS
+                </p>
+                <p className="mt-1 text-xs font-medium text-[#D5D5D5] leading-relaxed">
+                  {settings.aboutSecondaryCaption || 'Family-Owned & Operated · North Central Texas'}
+                </p>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

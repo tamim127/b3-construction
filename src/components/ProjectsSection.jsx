@@ -16,7 +16,7 @@ import { useSiteContent } from '../context/SiteContentContext';
 import { FallbackImage } from './FallbackImage';
 
 function MarqueeRow({ items, trackClass, onSelectProject }) {
-  const repeated = [...items, ...items, ...items, ...items];
+  const repeated = items.length >= 6 ? [...items, ...items] : [...items, ...items, ...items, ...items];
 
   return (
     <div className="w-full overflow-x-auto sm:overflow-hidden no-scrollbar">
@@ -41,7 +41,7 @@ function MarqueeRow({ items, trackClass, onSelectProject }) {
             />
             <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 transition-transform duration-300 group-hover:-translate-y-1">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF6A00]">
-                {project.category} · Sample
+                {project.category}
               </p>
               <h3 className="font-display font-bold uppercase tracking-[0.04em] text-base sm:text-lg text-white mt-0.5 leading-snug">
                 {project.title}
@@ -54,8 +54,10 @@ function MarqueeRow({ items, trackClass, onSelectProject }) {
   );
 }
 
-function ProjectMediaGallery({ projects, onSelectProject }) {
+function ProjectMediaGallery({ projects, projectCategories, settings, onSelectProject }) {
   const [mediaFilter, setMediaFilter] = useState('all');
+  const [categoryFilter, setCategoryFilter] = useState('All');
+  const [showAllPhotos, setShowAllPhotos] = useState(false);
 
   const mediaItems = projects.flatMap((project) => [
     {
@@ -79,8 +81,12 @@ function ProjectMediaGallery({ projects, onSelectProject }) {
   ]);
 
   const filteredMedia = mediaItems.filter(
-    (item) => mediaFilter === 'all' || item.type === mediaFilter,
+    (item) =>
+      (mediaFilter === 'all' || item.type === mediaFilter) &&
+      (categoryFilter === 'All' || item.project.category === categoryFilter),
   );
+  const visibleMedia =
+    showAllPhotos || categoryFilter !== 'All' ? filteredMedia : filteredMedia.slice(0, 12);
   const hasVideos = mediaItems.some((item) => item.type === 'video');
 
   return (
@@ -89,13 +95,13 @@ function ProjectMediaGallery({ projects, onSelectProject }) {
         <div>
           <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3 flex items-center gap-3">
             <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
-            PROJECT MEDIA
+            {settings.mediaEyebrow}
           </p>
           <h3 className="font-display font-bold uppercase tracking-tight leading-none text-3xl sm:text-4xl text-white">
-            PICTURES &amp; <span className="text-[#FF6A00]">VIDEO.</span>
+            {settings.mediaTitle}
           </h3>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#BDBDBD]">
-            Browse project photography now, with room for jobsite walkthroughs and final-build videos as your portfolio grows.
+            {settings.mediaSubtitle}
           </p>
         </div>
 
@@ -129,12 +135,33 @@ function ProjectMediaGallery({ projects, onSelectProject }) {
             VIDEO WALKTHROUGHS COMING SOON
           </h4>
           <p className="mt-2 max-w-md mx-auto text-sm leading-relaxed text-[#929292]">
-            Add a video URL to any project in the portfolio data and it will appear here with a poster image and playback controls.
+            Add a video URL to any project in Wix CMS and it will appear here with a poster image and playback controls.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {filteredMedia.map((item) => (
+        <>
+          <div className="mb-5 flex items-center gap-2 overflow-x-auto pb-1">
+            {projectCategories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                onClick={() => {
+                  setCategoryFilter(category);
+                  setShowAllPhotos(false);
+                }}
+                className={`px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  categoryFilter === category
+                    ? 'bg-[#FF6A00] text-white'
+                    : 'bg-[#101010] border border-white/15 text-[#BDBDBD] hover:text-white hover:border-[#FF6A00]'
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {visibleMedia.map((item) => (
             <div
               key={item.id}
               className="group relative aspect-[4/3] overflow-hidden bg-[#101010] border border-white/[0.14] hover:border-[#FF6A00] transition-colors"
@@ -175,8 +202,23 @@ function ProjectMediaGallery({ projects, onSelectProject }) {
                 </button>
               )}
             </div>
-          ))}
-        </div>
+            ))}
+          </div>
+
+          {categoryFilter === 'All' && filteredMedia.length > 12 && (
+            <div className="mt-6 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAllPhotos((prev) => !prev)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 border border-white/25 bg-[#101010] hover:border-[#FF6A00] hover:text-[#FF6A00] text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors cursor-pointer"
+              >
+                {showAllPhotos
+                  ? 'Show Featured Highlights (12)'
+                  : `View All ${filteredMedia.length} Project Photos`}
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
@@ -305,7 +347,12 @@ export function ProjectsSection() {
         />
       </div>
 
-      <ProjectMediaGallery projects={projects} onSelectProject={setSelectedProject} />
+      <ProjectMediaGallery
+        projects={projects}
+        projectCategories={projectCategories}
+        settings={settings}
+        onSelectProject={setSelectedProject}
+      />
 
       <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 mt-12 lg:mt-14 flex justify-center">
         <button
@@ -313,7 +360,7 @@ export function ProjectsSection() {
           onClick={() => setIsArchiveOpen(true)}
           className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#FF6A00] hover:bg-[#FF8126] text-white font-display text-sm sm:text-[15px] font-semibold tracking-[0.12em] uppercase whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
         >
-          <span>EXPLORE ALL PROJECTS</span>
+          <span>{settings.projectsCtaLabel}</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
@@ -347,7 +394,7 @@ export function ProjectsSection() {
                     {selectedProject.category}
                   </span>
                   <span aria-hidden="true">·</span>
-                  <span>Sample Project Showcase</span>
+                  <span>Completed Project</span>
                 </div>
                 <button
                   type="button"
@@ -389,7 +436,7 @@ export function ProjectsSection() {
                     <dl className="mt-6 pt-5 border-t border-white/[0.14] space-y-3 text-xs">
                       <div>
                         <dt className="uppercase tracking-widest text-[#929292]">
-                          Sample Footprint
+                          Build Scope
                         </dt>
                         <dd className="mt-0.5 font-medium text-white tabular-nums">
                           {selectedProject.dimensions}
@@ -471,13 +518,13 @@ export function ProjectsSection() {
               <div className="flex items-center justify-between px-6 py-5 bg-[#101010] border-b border-white/[0.14]">
                 <div>
                   <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#FF6A00]">
-                    SAMPLE PROJECT ARCHIVE
+                    PROJECT PORTFOLIO
                   </p>
                   <h3
                     id="archive-modal-title"
                     className="font-display font-bold uppercase text-2xl text-white mt-0.5"
                   >
-                    ALL SHOWCASE CONCEPTS
+                    ALL COMPLETED PROJECTS
                   </h3>
                 </div>
                 <button

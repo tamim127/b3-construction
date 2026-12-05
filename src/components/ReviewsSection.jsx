@@ -112,7 +112,7 @@ export function ReviewsSection() {
                         ))}
                       </div>
                       <span className="text-[11px] font-medium uppercase tracking-wider text-[#929292]">
-                        Sample Review
+                        {settings.reviewBadgeLabel}
                       </span>
                     </div>
 
