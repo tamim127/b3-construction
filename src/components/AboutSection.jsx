@@ -10,7 +10,7 @@ import { ArrowLeftRight, ArrowRight } from 'lucide-react';
 import { useSiteContent } from '../context/SiteContentContext';
 import { FallbackImage } from './FallbackImage';
 
-export function AboutSection({ onDiscoverClick }) {
+export function AboutSection({ onDiscoverClick, hideHeader = false }) {
   const { settings } = useSiteContent();
   const sectionRef = useRef(null);
   const [isSwapped, setIsSwapped] = useState(false);
@@ -61,33 +61,37 @@ export function AboutSection({ onDiscoverClick }) {
       <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <motion.p
-              initial={!shouldReduceMotion && { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-4 flex items-center gap-3"
-            >
-              <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
-              {settings.aboutEyebrow}
-            </motion.p>
+            {!hideHeader && (
+              <>
+                <motion.p
+                  initial={!shouldReduceMotion && { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-4 flex items-center gap-3"
+                >
+                  <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
+                  {settings.aboutEyebrow}
+                </motion.p>
 
-            <motion.h2
-              initial={!shouldReduceMotion && { opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[34px] sm:text-[48px] md:text-[54px] lg:text-[62px] text-white text-balance"
-            >
-              {settings.aboutTitle}
-            </motion.h2>
+                <motion.h2
+                  initial={!shouldReduceMotion && { opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[34px] sm:text-[48px] md:text-[54px] lg:text-[62px] text-white text-balance"
+                >
+                  {settings.aboutTitle}
+                </motion.h2>
+              </>
+            )}
 
             <motion.div
               initial={!shouldReduceMotion && { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 space-y-4 text-[15px] sm:text-base leading-relaxed text-[#D5D5D5] max-w-[60ch]"
+              className={`${hideHeader ? '' : 'mt-6'} space-y-4 text-[15px] sm:text-base leading-relaxed text-[#D5D5D5] max-w-[60ch]`}
             >
               <p>{settings.aboutParagraph1}</p>
               <p>{settings.aboutParagraph2}</p>

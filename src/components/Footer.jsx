@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useSiteContent } from '../context/SiteContentContext';
 
-export function Footer({ onSelectService }) {
+export function Footer({ onNavigate, onSelectService }) {
   const { settings, services } = useSiteContent();
   const shouldReduceMotion = useReducedMotion();
   const [legalModal, setLegalModal] = useState(null);
@@ -52,7 +52,15 @@ export function Footer({ onSelectService }) {
 
         <div className="py-10 sm:py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 border-b border-white/[0.14]">
           <div className="lg:col-span-4">
-            <a href="#home" aria-label="Back to top" className="inline-block">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate?.('home');
+              }}
+              aria-label="Back to Home"
+              className="inline-block"
+            >
               <img
                 src={settings.logoImage}
                 alt={settings.brandName}
@@ -65,8 +73,12 @@ export function Footer({ onSelectService }) {
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
-                href="#contact"
-                aria-label="Connect via Instagram (placeholder link)"
+                href="/contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate?.('contact');
+                }}
+                aria-label="Connect via Instagram"
                 className="w-11 h-11 flex items-center justify-center border border-white/[0.16] bg-[#141414] text-[#D5D5D5] hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors"
               >
                 <svg
@@ -82,8 +94,12 @@ export function Footer({ onSelectService }) {
                 </svg>
               </a>
               <a
-                href="#contact"
-                aria-label="Connect via Facebook (placeholder link)"
+                href="/contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate?.('contact');
+                }}
+                aria-label="Connect via Facebook"
                 className="w-11 h-11 flex items-center justify-center border border-white/[0.16] bg-[#141414] text-[#D5D5D5] hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors"
               >
                 <svg
@@ -97,8 +113,12 @@ export function Footer({ onSelectService }) {
                 </svg>
               </a>
               <a
-                href="#contact"
-                aria-label="Connect via LinkedIn (placeholder link)"
+                href="/contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate?.('contact');
+                }}
+                aria-label="Connect via LinkedIn"
                 className="w-11 h-11 flex items-center justify-center border border-white/[0.16] bg-[#141414] text-[#D5D5D5] hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors"
               >
                 <svg
@@ -122,28 +142,63 @@ export function Footer({ onSelectService }) {
             </h3>
             <ul className="space-y-3 text-sm text-[#929292]">
               <li>
-                <a href="#home" className="hover:text-[#FF6A00] transition-colors">
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.('home');
+                  }}
+                  className="hover:text-[#FF6A00] transition-colors"
+                >
                   Home
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-[#FF6A00] transition-colors">
-                  Services
+                <a
+                  href="/about"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.('about');
+                  }}
+                  className="hover:text-[#FF6A00] transition-colors"
+                >
+                  About Us
                 </a>
               </li>
               <li>
-                <a href="#projects" className="hover:text-[#FF6A00] transition-colors">
-                  Projects
+                <a
+                  href="/services"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.('services');
+                  }}
+                  className="hover:text-[#FF6A00] transition-colors"
+                >
+                  Our Services
                 </a>
               </li>
               <li>
-                <a href="#about" className="hover:text-[#FF6A00] transition-colors">
-                  About
+                <a
+                  href="/projects"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.('projects');
+                  }}
+                  className="hover:text-[#FF6A00] transition-colors"
+                >
+                  Our Projects
                 </a>
               </li>
               <li>
-                <a href="#contact" className="hover:text-[#FF6A00] transition-colors">
-                  Contact
+                <a
+                  href="/contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.('contact');
+                  }}
+                  className="hover:text-[#FF6A00] transition-colors"
+                >
+                  Contact Us
                 </a>
               </li>
             </ul>

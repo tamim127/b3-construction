@@ -18,11 +18,11 @@ export const HERO_IMAGE = heroB3BuildingImg;
 export const ABOUT_IMAGE = aboutSteelImg;
 
 export const NAV_ITEMS = [
-  { id: 'home', label: 'HOME', href: '#home' },
-  { id: 'services', label: 'SERVICES', href: '#services' },
-  { id: 'projects', label: 'PROJECTS', href: '#projects' },
-  { id: 'about', label: 'ABOUT', href: '#about' },
-  { id: 'contact', label: 'CONTACT', href: '#contact' },
+  { id: 'home', label: 'HOME', href: '/' },
+  { id: 'about', label: 'ABOUT US', href: '/about' },
+  { id: 'services', label: 'OUR SERVICES', href: '/services' },
+  { id: 'projects', label: 'OUR PROJECTS', href: '/projects' },
+  { id: 'contact', label: 'CONTACT US', href: '/contact' },
 ];
 
 export const SERVICES = [

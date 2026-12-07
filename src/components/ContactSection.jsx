@@ -4,7 +4,7 @@ import { AlertCircle, CircleCheck, Clock, Loader2, Mail, MapPin, Phone, Send } f
 import { useSiteContent } from '../context/SiteContentContext';
 import { submitEstimateForm } from '../lib/wix';
 
-export function ContactSection({ preselectedService }) {
+export function ContactSection({ preselectedService, hideHeader = false }) {
   const { settings, services } = useSiteContent();
   const shouldReduceMotion = useReducedMotion();
   const [formState, setFormState] = useState({
@@ -104,25 +104,29 @@ export function ContactSection({ preselectedService }) {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
-            <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-4 flex items-center gap-3">
-              <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
-              {settings.contactEyebrow}
-            </p>
+            {!hideHeader && (
+              <>
+                <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-4 flex items-center gap-3">
+                  <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
+                  {settings.contactEyebrow}
+                </p>
 
-            <h2 className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[32px] sm:text-[46px] md:text-[52px] lg:text-[58px] text-white text-balance">
-              {settings.contactTitle}
-            </h2>
+                <h2 className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[32px] sm:text-[46px] md:text-[52px] lg:text-[58px] text-white text-balance">
+                  {settings.contactTitle}
+                </h2>
 
-            <p className="mt-5 text-[15px] sm:text-base leading-relaxed text-[#D5D5D5] max-w-[48ch]">
-              {settings.contactSubtitle}
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-[#929292] max-w-[48ch]">
+                <p className="mt-5 text-[15px] sm:text-base leading-relaxed text-[#D5D5D5] max-w-[48ch]">
+                  {settings.contactSubtitle}
+                </p>
+              </>
+            )}
+            <p className={`${hideHeader ? '' : 'mt-3'} text-sm leading-relaxed text-[#929292] max-w-[48ch]`}>
               {settings.contactNote}
             </p>
 
-            <div className="mt-8 pt-7 border-t border-white/[0.16]">
+            <div className={`${hideHeader ? 'mt-6 pt-6' : 'mt-8 pt-7'} border-t border-white/[0.16]`}>
               <h3 className="font-display font-bold uppercase tracking-[0.1em] text-lg text-[#FF6A00] mb-5">
-                REQUEST AN ESTIMATE
+                {settings.heroPrimaryCta}
               </h3>
               <ul className="space-y-4 text-sm text-[#D5D5D5]">
                 <li className="flex items-start gap-3.5">

@@ -29,14 +29,14 @@ const DEFAULT_SETTINGS = {
   servicesSubtitle:
     'From ranch working facilities to clear-span steel buildings and complete site preparation, select any discipline below to request a tailored estimate.',
   aboutEyebrow: 'ABOUT B3 CONSTRUCTION',
-  aboutTitle: 'BUILT ON QUALITY. DRIVEN BY CRAFTSMANSHIP.',
+  aboutTitle: 'FAMILY-OWNED. BUILT ON FAITH & CRAFTSMANSHIP.',
   aboutParagraph1:
-    'At B3 Construction, every structure begins with honest groundwork and disciplined steel execution. Whether erecting a commercial warehouse, configuring a custom workshop, or preparing acreage for a new facility, we build with structural integrity at the core of every decision.',
+    'My name is Mason Butler and my wife is Sydney Butler—proud owners of B3 Construction, LLC. B3 Construction had always been a dream of ours, and 3 years ago we made a bold move to make it happen.',
   aboutParagraph2:
-    'Our customer-focused team works directly with property owners, ranch operators, and commercial clients to deliver practical, long-lasting building solutions—balancing heavy-duty materials, clean architectural finishes, and attentive jobsite follow-through.',
+    'We are very thankful for the guidance of our Lord Jesus Christ and every one of our loyal customers across Jack and surrounding counties. From custom metal buildings and carports to ranch fencing, gates, and site prep, we build with integrity and pride.',
   aboutImage: ABOUT_IMAGE,
   aboutSecondaryImage: '',
-  aboutSecondaryCaption: 'Family-Owned & Operated · North Central Texas',
+  aboutSecondaryCaption: 'Mason & Sydney Butler · Owners, B3 Construction, LLC',
   aboutPillar1Title: 'STRUCTURAL STEEL',
   aboutPillar1Desc: 'Heavy-gauge framing built for real-world load and weather demands.',
   aboutPillar2Title: 'TURNKEY SITE PREP',
@@ -44,13 +44,18 @@ const DEFAULT_SETTINGS = {
   aboutPillar3Title: 'DIRECT COMMUNICATION',
   aboutPillar3Desc: 'Straightforward scopes, clean jobsites, and responsive project updates.',
   aboutCtaLabel: 'DISCOVER OUR COMPANY',
+  aboutPageSubtitle:
+    'Learn about Mason & Sydney Butler, our Jack County roots, structural steel standards, and how we build.',
   whyEyebrow: 'THE B3 STANDARD',
   whyTitle: 'WHY CHOOSE B3 CONSTRUCTION?',
   whySubtitle:
     'Six core commitments guide how we plan, fabricate, grade, and deliver every project on your property.',
   projectsEyebrow: 'OUR WORK',
   projectsTitle: 'BUILT WITH PURPOSE. BUILT TO LAST.',
-  projectsSubtitle: 'Project showcase gallery · Hover to pause · Select any build for specs',
+  projectsSubtitle: 'Real B3 Construction builds · Hover to pause · Select any build for specs',
+  projectsPageSubtitle:
+    'Explore completed metal buildings, fences, gates, carports, awnings, outdoor kitchens, decks, and ranch projects.',
+  featuredProjectsTitle: 'FEATURED RECENT BUILDS',
   projectsCtaLabel: 'EXPLORE ALL PROJECTS',
   mediaEyebrow: 'PROJECT MEDIA',
   mediaTitle: 'PICTURES & VIDEO.',
@@ -66,9 +71,9 @@ const DEFAULT_SETTINGS = {
   contactSubtitle: 'Tell us about your project and let our team help you take the next step.',
   contactNote:
     'Share your target dimensions, building category, and property location to discuss site requirements, timelines, and custom options.',
-  contactPhone: '(555) 019-2834',
+  contactPhone: '940-229-1186',
   contactEmail: 'estimates@b3construction.example',
-  contactAddress: 'North Central Texas',
+  contactAddress: 'Jack & Surrounding Counties, North Central Texas',
   contactHours: 'Mon – Fri: 7:00 AM – 5:00 PM',
   footerTagline: 'BUILT FOR STRENGTH · ENGINEERED TO ENDURE',
   footerDescription:

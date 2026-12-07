@@ -224,7 +224,7 @@ function ProjectMediaGallery({ projects, projectCategories, settings, onSelectPr
   );
 }
 
-export function ProjectsSection() {
+export function ProjectsSection({ onRequestEstimate, hideHeader = false }) {
   const { settings, projects, projectCategories } = useSiteContent();
   const shouldReduceMotion = useReducedMotion();
   const [selectedProject, setSelectedProject] = useState(null);
@@ -283,23 +283,25 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative w-full bg-[#171717] py-14 sm:py-24 lg:py-32 border-b border-white/[0.16] overflow-hidden"
+      className="relative w-full bg-[#171717] py-12 sm:py-16 lg:py-20 border-b border-white/[0.16] overflow-hidden"
     >
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 mb-10 sm:mb-12 lg:mb-14 flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
-        <motion.div
-          initial={!shouldReduceMotion && { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3 flex items-center gap-3">
-            <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
-            {settings.projectsEyebrow}
-          </p>
-          <h2 className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[34px] sm:text-[48px] md:text-[54px] lg:text-[62px] text-white text-balance">
-            {settings.projectsTitle}
-          </h2>
-        </motion.div>
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 mb-8 sm:mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
+        {!hideHeader && (
+          <motion.div
+            initial={!shouldReduceMotion && { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3 flex items-center gap-3">
+              <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
+              {settings.projectsEyebrow}
+            </p>
+            <h2 className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[34px] sm:text-[48px] md:text-[54px] lg:text-[62px] text-white text-balance">
+              {settings.projectsTitle}
+            </h2>
+          </motion.div>
+        )}
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
           <p className="text-xs sm:text-sm text-[#D5D5D5]">
@@ -477,14 +479,17 @@ export function ProjectsSection() {
                       </button>
                     </div>
 
-                    <a
-                      href="#contact"
-                      onClick={() => setSelectedProject(null)}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FF6A00] hover:bg-[#FF8126] text-white font-display text-xs font-semibold tracking-[0.12em] uppercase whitespace-nowrap transition-colors"
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedProject(null);
+                        onRequestEstimate?.();
+                      }}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FF6A00] hover:bg-[#FF8126] text-white font-display text-xs font-semibold tracking-[0.12em] uppercase whitespace-nowrap transition-colors cursor-pointer"
                     >
                       <span>Request Similar Build</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </a>
+                    </button>
                   </div>
                 </div>
               </div>

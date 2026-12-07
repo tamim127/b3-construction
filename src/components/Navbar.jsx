@@ -3,9 +3,8 @@ import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS } from '../data/siteData';
 import { useSiteContent } from '../context/SiteContentContext';
 
-export function Navbar({ onRequestEstimate }) {
+export function Navbar({ currentPage, onNavigate, onRequestEstimate }) {
   const { settings } = useSiteContent();
-  const [activeId, setActiveId] = useState('home');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -19,31 +18,6 @@ export function Navbar({ onRequestEstimate }) {
   }, []);
 
   useEffect(() => {
-    const elements = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el) => el !== null
-    );
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-35% 0px -45% 0px',
-        threshold: [0.1, 0.3, 0.6],
-      }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setMobileOpen(false);
@@ -53,9 +27,10 @@ export function Navbar({ onRequestEstimate }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const handleNavClick = (id) => {
-    setActiveId(id);
+  const handleNavClick = (e, id) => {
+    e.preventDefault();
     setMobileOpen(false);
+    onNavigate(id);
   };
 
   return (
@@ -88,8 +63,8 @@ export function Navbar({ onRequestEstimate }) {
 
       <div className="relative w-full h-full px-4 sm:px-6 lg:pl-[3.6%] lg:pr-[2.2%] flex items-center justify-between gap-6">
         <a
-          href="#home"
-          onClick={() => handleNavClick('home')}
+          href="/"
+          onClick={(e) => handleNavClick(e, 'home')}
           className="relative z-10 w-[128px] sm:w-[144px] lg:w-[clamp(144px,10.2vw,230px)] h-[86%] overflow-hidden shrink-0 focus-visible:outline-[#FF6A00]"
           aria-label="B3 Construction Home"
           style={{
@@ -111,12 +86,12 @@ export function Navbar({ onRequestEstimate }) {
         <div className="relative z-10 flex items-center gap-6 lg:gap-[clamp(24px,2.5vw,48px)]">
           <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-7 lg:gap-[clamp(24px,2.4vw,46px)]">
             {NAV_ITEMS.map((item) => {
-              const isActive = activeId === item.id;
+              const isActive = currentPage === item.id;
               return (
                 <a
                   key={item.id}
                   href={item.href}
-                  onClick={() => handleNavClick(item.id)}
+                  onClick={(e) => handleNavClick(e, item.id)}
                   className={`group relative py-1.5 font-nav-condensed text-[15px] lg:text-[clamp(14px,0.95vw,21px)] font-medium tracking-[0.06em] uppercase whitespace-nowrap shrink-0 transition-colors duration-200 ${
                     isActive ? 'text-white' : 'text-[#E8E8E8] hover:text-white'
                   }`}
@@ -170,12 +145,12 @@ export function Navbar({ onRequestEstimate }) {
           >
             <nav aria-label="Mobile Navigation" className="px-4 py-6 flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
-                const isActive = activeId === item.id;
+                const isActive = currentPage === item.id;
                 return (
                   <a
                     key={item.id}
                     href={item.href}
-                    onClick={() => handleNavClick(item.id)}
+                    onClick={(e) => handleNavClick(e, item.id)}
                     className={`flex items-center justify-between px-3 py-3.5 text-sm font-semibold tracking-[0.12em] uppercase border-b border-white/10 transition-colors ${
                       isActive ? 'text-[#FF6A00]' : 'text-[#D5D5D5] hover:text-white'
                     }`}

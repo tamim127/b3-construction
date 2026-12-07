@@ -65,16 +65,17 @@ function ServiceCard({ service, index, onSelect, shouldReduceMotion }) {
   );
 }
 
-export function ServicesSection({ onSelectService }) {
+export function ServicesSection({ onSelectService, hideHeader = false }) {
   const { settings, services } = useSiteContent();
   const shouldReduceMotion = useReducedMotion();
 
   return (
     <section
       id="services"
-      className="relative w-full bg-[#101010] py-14 sm:py-20 lg:py-28 border-b border-white/[0.16]"
+      className="relative w-full bg-[#101010] py-12 sm:py-16 lg:py-20 border-b border-white/[0.16]"
     >
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 mb-10 sm:mb-12 lg:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
+      {!hideHeader && (
+        <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 mb-10 sm:mb-12 lg:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
         <motion.div
           initial={!shouldReduceMotion && { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -99,7 +100,8 @@ export function ServicesSection({ onSelectService }) {
         >
           {settings.servicesSubtitle}
         </motion.p>
-      </div>
+        </div>
+      )}
 
       <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-4">
