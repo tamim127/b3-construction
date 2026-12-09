@@ -1,120 +1,114 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useSiteContent } from '../context/SiteContentContext';
 import { FallbackImage } from './FallbackImage';
 
-function ServiceCard({ service, index, onSelect, shouldReduceMotion }) {
-  return (
-    <motion.button
-      type="button"
-      onClick={onSelect}
-      initial={!shouldReduceMotion && { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.6, delay: (index % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative w-full h-[320px] sm:h-[360px] lg:h-[380px] overflow-hidden bg-[#171717] text-left border border-white/[0.12] hover:border-[#FF6A00]/80 transition-colors duration-500 cursor-pointer focus-visible:outline-[#FF6A00]"
-    >
-      <div className="absolute inset-0 overflow-hidden">
-        <FallbackImage
-          src={service.image}
-          alt={service.alt}
-          loading="lazy"
-          fallbackLabel={service.title}
-          className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-        />
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#0b0b0b]/95 via-[#101010]/45 to-[#101010]/20 group-hover:from-[#0b0b0b]/90 group-hover:via-[#101010]/25 group-hover:to-transparent transition-opacity duration-500"
-      />
-
-      <div
-        aria-hidden="true"
-        className="absolute top-0 right-0 w-16 h-full pointer-events-none overflow-hidden"
-      >
-        <div className="w-[2px] h-[140%] bg-white/15 group-hover:bg-[#FF6A00]/60 rotate-[14deg] origin-top-right translate-x-6 -translate-y-4 transition-colors duration-500" />
-      </div>
-
-      <div className="relative z-10 flex items-center justify-between p-5 sm:p-6">
-        <span className="font-display text-xs font-semibold tracking-[0.2em] text-[#D5D5D5] tabular-nums">
-          0{index + 1}
-        </span>
-        <span className="inline-flex items-center justify-center w-9 h-9 bg-[#101010]/70 border border-white/20 text-white group-hover:bg-[#FF6A00] group-hover:border-[#FF6A00] transition-all duration-300">
-          <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </span>
-      </div>
-
-      <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6 transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
-        <div className="flex items-start gap-3">
-          <span
-            aria-hidden="true"
-            className="mt-1 shrink-0 w-2 h-6 bg-[#FF6A00] -skew-x-[18deg] transition-all duration-500 group-hover:h-7 group-hover:bg-[#FF8126]"
-          />
-          <div>
-            <h3 className="font-display font-bold uppercase tracking-[0.04em] text-xl sm:text-[22px] leading-tight text-white">
-              {service.title}
-            </h3>
-            <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[#D5D5D5] line-clamp-2 opacity-90 group-hover:opacity-100 transition-opacity duration-300">
-              {service.description}
-            </p>
-          </div>
-        </div>
-      </div>
-    </motion.button>
-  );
-}
-
-export function ServicesSection({ onSelectService, hideHeader = false }) {
-  const { settings, services } = useSiteContent();
+export function ServicesSection({ onSelectService }) {
+  const { services } = useSiteContent();
   const shouldReduceMotion = useReducedMotion();
+
+  const scrollToService = (id) => {
+    const el = document.getElementById(`service-detail-${id}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <section
       id="services"
-      className="relative w-full bg-[#101010] py-12 sm:py-16 lg:py-20 border-b border-white/[0.16]"
+      className="relative w-full bg-[#101010] border-b border-white/[0.16]"
     >
-      {!hideHeader && (
-        <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 mb-10 sm:mb-12 lg:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
-        <motion.div
-          initial={!shouldReduceMotion && { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3 flex items-center gap-3">
-            <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
-            {settings.servicesEyebrow}
-          </p>
-          <h2 className="font-display font-bold uppercase tracking-tight leading-[1.02] text-[32px] sm:text-[44px] md:text-[50px] lg:text-[58px] text-white text-balance">
-            {settings.servicesTitle}
-          </h2>
-        </motion.div>
-
-        <motion.p
-          initial={!shouldReduceMotion && { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-[44ch] text-sm sm:text-[15px] leading-relaxed text-[#D5D5D5]"
-        >
-          {settings.servicesSubtitle}
-        </motion.p>
-        </div>
-      )}
-
-      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-4">
-          {services.map((service, index) => (
-            <ServiceCard
+      {/* Quick Discipline Index Bar */}
+      <div className="w-full bg-[#0c0c0c] border-b border-white/[0.12]">
+        <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-12 py-4 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          {services.map((service, idx) => (
+            <button
               key={service.id}
-              service={service}
-              index={index}
-              onSelect={() => onSelectService(service.shortLabel)}
-              shouldReduceMotion={!!shouldReduceMotion}
-            />
+              type="button"
+              onClick={() => scrollToService(service.id)}
+              className="px-3.5 py-2 border border-white/15 bg-[#151515] hover:border-[#FF6A00] hover:text-[#FF6A00] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#D5D5D5] whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            >
+              <span className="text-[#FF6A00] mr-1.5 tabular-nums">0{idx + 1}</span>
+              {service.shortLabel}
+            </button>
           ))}
         </div>
+      </div>
+
+      {/* Alternating Editorial Service Bands (1 dedicated section per service) */}
+      <div className="divide-y divide-white/[0.12]">
+        {services.map((service, index) => {
+          const isReversed = index % 2 === 1;
+          const isAltBg = index % 2 === 1;
+
+          return (
+            <div
+              key={service.id}
+              id={`service-detail-${service.id}`}
+              className={`scroll-mt-24 py-12 sm:py-16 lg:py-20 ${
+                isAltBg ? 'bg-[#141414]' : 'bg-[#101010]'
+              }`}
+            >
+              <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                <motion.div
+                  initial={!shouldReduceMotion && { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  className={`lg:col-span-7 relative aspect-[16/10] overflow-hidden bg-[#0b0b0b] border border-white/[0.14] ${
+                    isReversed ? 'lg:order-2' : 'lg:order-1'
+                  }`}
+                >
+                  <FallbackImage
+                    src={service.image}
+                    alt={service.alt}
+                    loading={index < 2 ? 'eager' : 'lazy'}
+                    fallbackLabel={service.title}
+                    className="w-full h-full object-cover object-center"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none"
+                  />
+                  <span className="absolute top-4 left-4 px-3 py-1 bg-black/75 border border-white/20 font-display text-xs font-bold tracking-[0.2em] text-[#FF6A00] tabular-nums">
+                    0{index + 1} / 0{services.length}
+                  </span>
+                </motion.div>
+
+                <motion.div
+                  initial={!shouldReduceMotion && { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className={`lg:col-span-5 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}
+                >
+                  <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3 flex items-center gap-3">
+                    <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
+                    SERVICE 0{index + 1}
+                  </p>
+                  <h2 className="font-display font-bold uppercase tracking-tight leading-[1.0] text-3xl sm:text-4xl lg:text-5xl text-white">
+                    {service.title}
+                  </h2>
+                  <p className="mt-5 text-[15px] sm:text-base leading-relaxed text-[#D5D5D5] max-w-[50ch]">
+                    {service.description}
+                  </p>
+
+                  <div className="mt-8 pt-6 border-t border-white/[0.12] flex flex-wrap items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => onSelectService(service.shortLabel)}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-4 sm:px-6 py-3.5 bg-[#FF6A00] hover:bg-[#FF8126] text-white font-display text-sm font-semibold tracking-[0.12em] uppercase text-center sm:text-left whitespace-normal sm:whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                    >
+                      <span>REQUEST ESTIMATE FOR {service.shortLabel}</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </button>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

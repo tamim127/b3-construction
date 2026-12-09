@@ -46,7 +46,7 @@ export function ReviewsSection() {
       id="reviews"
       className="relative w-full bg-[#171717] py-14 sm:py-24 lg:py-32 border-b border-white/[0.16]"
     >
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6">
+      <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <motion.div
             initial={!shouldReduceMotion && { opacity: 0, y: 20 }}

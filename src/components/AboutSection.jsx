@@ -1,289 +1,271 @@
-import { useRef, useState } from 'react';
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
-import { ArrowLeftRight, ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Phone, Play } from 'lucide-react';
 import { useSiteContent } from '../context/SiteContentContext';
 import { FallbackImage } from './FallbackImage';
 
-export function AboutSection({ onDiscoverClick, hideHeader = false }) {
+export function AboutSection({ onDiscoverClick }) {
   const { settings } = useSiteContent();
-  const sectionRef = useRef(null);
-  const [isSwapped, setIsSwapped] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [isPaused, setIsPaused] = useState(false);
 
-  const crewPhoto = {
-    id: 'crew',
-    src: settings.aboutImage,
-    alt: 'B3 Construction crew standing in front of company work trucks and equipment',
-    fallbackLabel: 'B3 Construction Crew',
-    badgeTitle: 'THE B3 CREW',
-    caption: 'Our Field Crew · Built on Craftsmanship',
+  const slides = [
+    {
+      id: 'owners',
+      src: settings.aboutSecondaryImage || settings.aboutImage,
+      alt: settings.aboutSecondaryCaption || 'Mason & Sydney Butler, Owners of B3 Construction',
+      eyebrow: 'FAMILY-OWNED LEADERSHIP',
+      caption: settings.aboutSecondaryCaption || 'Mason & Sydney Butler · Owners, B3 Construction, LLC',
+    },
+    {
+      id: 'crew',
+      src: settings.aboutImage,
+      alt: 'B3 Construction field crew standing with company trucks and equipment',
+      eyebrow: 'THE B3 FIELD CREW',
+      caption: 'One Experienced Crew · Dirt Work, Concrete, Welding & Steel',
+    },
+    {
+      id: 'jobsite-roots',
+      src:
+        settings.aboutGalleryImage3 ||
+        'https://static.wixstatic.com/media/81bfa3_2b3a66a4e70b4900beea42c1d3dde5f7~mv2.jpg',
+      alt: 'Mason Butler welding on the jobsite with family',
+      eyebrow: 'FAITH & FAMILY VALUES',
+      caption: 'Built on Hard Work, Integrity & Pride in What We Leave Behind',
+    },
+    {
+      id: 'ranch-family',
+      src: 'https://static.wixstatic.com/media/81bfa3_db12053f13c748b49392efb6f5c29c51~mv2.jpg',
+      alt: 'Butler family standing beside a North Central Texas ranch pond',
+      eyebrow: 'JACKSBORO, TEXAS ROOTS',
+      caption: 'Proudly Serving Jack & Surrounding Counties Since 2022',
+    },
+  ].filter((s) => Boolean(s.src));
+
+  useEffect(() => {
+    if (isPaused || shouldReduceMotion || slides.length <= 1) return undefined;
+    const timer = window.setInterval(() => {
+      setDirection(1);
+      setActiveIndex((prev) => (prev + 1) % slides.length);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, [isPaused, shouldReduceMotion, slides.length]);
+
+  const goTo = (nextIdx, dir = 1) => {
+    setDirection(dir);
+    setActiveIndex((nextIdx + slides.length) % slides.length);
   };
 
-  const familyPhoto = {
-    id: 'family',
-    src: settings.aboutSecondaryImage,
-    alt: settings.aboutSecondaryCaption || 'B3 Construction Family',
-    fallbackLabel: 'B3 Family',
-    badgeTitle: 'OUR ROOTS',
-    caption: settings.aboutSecondaryCaption || 'Family-Owned & Operated · North Central Texas',
-  };
+  const currentSlide = slides[activeIndex] || slides[0];
 
-  const hasSecondary = Boolean(settings.aboutSecondaryImage);
-  const mainPhoto = hasSecondary && isSwapped ? familyPhoto : crewPhoto;
-  const insetPhoto = hasSecondary && isSwapped ? crewPhoto : familyPhoto;
-
-  const toggleSwap = () => {
-    if (!hasSecondary) return;
-    setIsSwapped((prev) => !prev);
-  };
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-  const imageY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    shouldReduceMotion ? ['0%', '0%'] : ['-5%', '5%']
-  );
+  const milestones = [
+    {
+      tag: settings.stat2Value || '10+',
+      title: 'YEARS HANDS-ON INDUSTRY EXPERIENCE',
+      detail:
+        'Over a decade of real-world welding, fabrication, concrete, dirt work, and structural building.',
+    },
+    {
+      tag: settings.stat3Value || '2022',
+      title: 'FOUNDED B3 CONSTRUCTION, LLC',
+      detail:
+        'Mason and Sydney Butler stepped out in faith to build a family-owned company rooted in integrity.',
+    },
+    {
+      tag: settings.stat4Value || 'JACKSBORO, TX',
+      title: 'SERVING JACK & SURROUNDING COUNTIES',
+      detail:
+        'Proudly partnering with ranches, homeowners, and commercial property owners across North Central Texas.',
+    },
+  ];
 
   return (
     <section
       id="about"
-      ref={sectionRef}
-      className="relative w-full bg-[#171717] py-14 sm:py-24 lg:py-32 border-b border-white/[0.16] overflow-hidden"
+      className="relative w-full bg-[#141414] py-14 sm:py-20 lg:py-28 border-b border-white/[0.16] overflow-hidden"
     >
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-center">
-            {!hideHeader && (
-              <>
-                <motion.p
-                  initial={!shouldReduceMotion && { opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                  className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-4 flex items-center gap-3"
-                >
-                  <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
-                  {settings.aboutEyebrow}
-                </motion.p>
+      <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-12 space-y-16 lg:space-y-24">
+        {/* Top Story Split: Owners Narrative + Infinite-Loop Photo Carousel */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <motion.div
+            initial={!shouldReduceMotion && { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 space-y-6"
+          >
+            <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] flex items-center gap-3">
+              <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
+              MASON & SYDNEY BUTLER · OWNERS
+            </p>
 
-                <motion.h2
-                  initial={!shouldReduceMotion && { opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                  className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[34px] sm:text-[48px] md:text-[54px] lg:text-[62px] text-white text-balance"
-                >
-                  {settings.aboutTitle}
-                </motion.h2>
-              </>
-            )}
+            <blockquote className="font-display font-bold uppercase tracking-tight leading-[1.05] text-2xl sm:text-3xl lg:text-4xl text-white border-l-2 border-[#FF6A00] pl-5">
+              “We take pride in what we leave behind—building structures and land improvements that
+              serve your property for decades.”
+            </blockquote>
 
-            <motion.div
-              initial={!shouldReduceMotion && { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className={`${hideHeader ? '' : 'mt-6'} space-y-4 text-[15px] sm:text-base leading-relaxed text-[#D5D5D5] max-w-[60ch]`}
-            >
+            <div className="space-y-4 text-[15px] sm:text-base leading-relaxed text-[#D5D5D5] max-w-[62ch]">
               <p>{settings.aboutParagraph1}</p>
               <p>{settings.aboutParagraph2}</p>
-            </motion.div>
+              <p className="text-sm text-[#BDBDBD]">
+                We are very thankful for the guidance of our Lord Jesus Christ and every one of our
+                loyal customers who trust our crew on their land.
+              </p>
+            </div>
 
-            <motion.div
-              initial={!shouldReduceMotion && { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.65, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8 pt-7 border-t border-white/[0.16] grid grid-cols-1 sm:grid-cols-3 gap-6"
-            >
-              <div>
-                <p className="font-display text-lg font-semibold uppercase tracking-wide text-white">
-                  {settings.aboutPillar1Title}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#929292]">
-                  {settings.aboutPillar1Desc}
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-lg font-semibold uppercase tracking-wide text-white">
-                  {settings.aboutPillar2Title}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#929292]">
-                  {settings.aboutPillar2Desc}
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-lg font-semibold uppercase tracking-wide text-white">
-                  {settings.aboutPillar3Title}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#929292]">
-                  {settings.aboutPillar3Desc}
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={!shouldReduceMotion && { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.65, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-9"
-            >
+            <div className="pt-2 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={onDiscoverClick}
-                className="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-[#FF6A00] hover:bg-[#FF8126] text-white font-display text-sm sm:text-[15px] font-semibold tracking-[0.12em] uppercase whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                className="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-[#FF6A00] hover:bg-[#FF8126] text-white font-display text-sm font-semibold tracking-[0.12em] uppercase whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
               >
-                <span>{settings.aboutCtaLabel}</span>
+                <span>EXPLORE OUR SERVICES</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
-            </motion.div>
-          </div>
+              <a
+                href={`tel:${(settings.contactPhone || '940-229-1186').replace(/[^0-9+]/g, '')}`}
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 border border-white/25 bg-[#101010] hover:border-[#FF6A00] text-white font-display text-sm font-semibold tracking-[0.12em] uppercase transition-colors"
+              >
+                <Phone className="w-4 h-4 text-[#FF6A00]" aria-hidden="true" />
+                <span>CALL OR TEXT {settings.contactPhone}</span>
+              </a>
+            </div>
+          </motion.div>
 
-          <div className="lg:col-span-6 relative min-h-[360px] sm:min-h-[440px] lg:min-h-[540px]">
-            <div
-              aria-hidden="true"
-              className="hidden sm:block absolute -top-3 -right-3 w-24 h-24 border-t-2 border-r-2 border-[#FF6A00] pointer-events-none z-10"
-            />
-            <div
-              aria-hidden="true"
-              className="hidden sm:block absolute -bottom-3 -left-3 w-24 h-24 border-b-2 border-l-2 border-white/25 pointer-events-none z-10"
-            />
-            <motion.div
-              initial={!shouldReduceMotion && { opacity: 0, scale: 1.04 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-0 overflow-hidden bg-[#101010] border border-white/[0.16]"
-            >
-              <motion.div style={{ y: imageY }} className="relative w-full h-[112%] -mt-[6%]">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.div
-                    key={mainPhoto.id}
-                    initial={
-                      shouldReduceMotion
-                        ? { opacity: 0 }
-                        : { opacity: 0, scale: 0.72, x: '26%', y: '26%' }
-                    }
-                    animate={{ opacity: 1, scale: 1, x: '0%', y: '0%' }}
-                    exit={
-                      shouldReduceMotion
-                        ? { opacity: 0 }
-                        : { opacity: 0, scale: 0.55, x: '30%', y: '30%' }
-                    }
-                    transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0 w-full h-full"
-                  >
-                    <FallbackImage
-                      src={mainPhoto.src}
-                      alt={mainPhoto.alt}
-                      loading="eager"
-                      fallbackLabel={mainPhoto.fallbackLabel}
-                      className="w-full h-full object-cover object-[center_22%]"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-              </motion.div>
+          {/* Infinite Loop Photo Carousel */}
+          <div
+            className="lg:col-span-6 w-full"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0c0c0c] border border-white/[0.16] shadow-2xl">
+              <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+                <motion.div
+                  key={currentSlide.id}
+                  custom={direction}
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: direction > 0 ? '8%' : '-8%', scale: 1.02 }
+                  }
+                  animate={{ opacity: 1, x: '0%', scale: 1 }}
+                  exit={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: direction > 0 ? '-8%' : '8%', scale: 0.98 }
+                  }
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 w-full h-full"
+                >
+                  <FallbackImage
+                    src={currentSlide.src}
+                    alt={currentSlide.alt}
+                    loading="eager"
+                    fallbackLabel={currentSlide.eyebrow}
+                    className="w-full h-full object-cover object-[center_20%]"
+                  />
+                </motion.div>
+              </AnimatePresence>
+
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#101010]/70 via-transparent to-transparent pointer-events-none"
+                className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/25 pointer-events-none"
               />
-              {hasSecondary && (
-                <motion.button
+
+              {/* Top Controls: Slide Counter & Pause/Play */}
+              <div className="absolute top-4 inset-x-4 z-10 flex items-center justify-between">
+                <span className="px-3 py-1 bg-black/70 border border-white/20 font-display text-xs font-semibold tracking-[0.18em] text-[#FF6A00] tabular-nums">
+                  0{activeIndex + 1} / 0{slides.length}
+                </span>
+                <button
                   type="button"
-                  onClick={toggleSwap}
-                  whileHover={shouldReduceMotion ? undefined : { scale: 1.03, y: -2 }}
-                  whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                  aria-label={`Swap main photo to ${insetPhoto.fallbackLabel}`}
-                  className="hidden sm:block group absolute bottom-4 right-4 z-20 w-44 md:w-48 bg-[#101010]/95 border border-white/25 hover:border-[#FF6A00] p-1.5 shadow-2xl text-left transition-colors duration-300 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF6A00]"
+                  onClick={() => setIsPaused((prev) => !prev)}
+                  aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
+                  className="inline-flex items-center justify-center w-9 h-9 bg-black/70 border border-white/20 hover:border-[#FF6A00] text-white hover:text-[#FF6A00] transition-colors cursor-pointer"
                 >
-                  <div className="relative aspect-square overflow-hidden bg-[#171717]">
-                    <AnimatePresence mode="popLayout" initial={false}>
-                      <motion.div
-                        key={insetPhoto.id}
-                        initial={
-                          shouldReduceMotion
-                            ? { opacity: 0 }
-                            : { opacity: 0, scale: 1.32, x: '-22%', y: '-22%' }
-                        }
-                        animate={{ opacity: 1, scale: 1, x: '0%', y: '0%' }}
-                        exit={
-                          shouldReduceMotion
-                            ? { opacity: 0 }
-                            : { opacity: 0, scale: 1.28, x: '-18%', y: '-18%' }
-                        }
-                        transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute inset-0 w-full h-full"
-                      >
-                        <FallbackImage
-                          src={insetPhoto.src}
-                          alt={insetPhoto.alt}
-                          loading="lazy"
-                          fallbackLabel={insetPhoto.fallbackLabel}
-                          className="w-full h-full object-cover object-[center_22%] transition-transform duration-500 ease-out group-hover:scale-105"
-                        />
-                      </motion.div>
-                    </AnimatePresence>
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-2 right-2 z-10 inline-flex items-center justify-center w-7 h-7 bg-black/70 border border-white/20 text-white group-hover:bg-[#FF6A00] group-hover:border-[#FF6A00] transition-colors duration-200"
-                    >
-                      <ArrowLeftRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                  <p className="mt-1.5 px-1 pb-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FF6A00] text-center leading-tight">
-                    {insetPhoto.caption}
+                  {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+                </button>
+              </div>
+
+              {/* Bottom Caption + Prev/Next Controls */}
+              <div className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-6 flex items-end justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FF6A00]">
+                    {currentSlide.eyebrow}
                   </p>
-                </motion.button>
-              )}
-            </motion.div>
-          </div>
-          {hasSecondary && (
-            <button
-              type="button"
-              onClick={toggleSwap}
-              aria-label={`Swap main photo to ${insetPhoto.fallbackLabel}`}
-              className="sm:hidden w-full bg-[#101010] border border-white/15 hover:border-[#FF6A00] active:scale-[0.99] p-3 flex items-center gap-4 text-left transition-all cursor-pointer"
-            >
-              <div className="relative w-20 h-20 shrink-0 overflow-hidden bg-[#171717] border border-white/15">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.div
-                    key={insetPhoto.id}
-                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.25 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0 w-full h-full"
+                  <p className="mt-1 text-xs sm:text-sm font-medium text-white leading-snug">
+                    {currentSlide.caption}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => goTo(activeIndex - 1, -1)}
+                    aria-label="Previous photo"
+                    className="inline-flex items-center justify-center w-10 h-10 bg-black/70 border border-white/25 hover:border-[#FF6A00] hover:bg-[#FF6A00] text-white transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => goTo(activeIndex + 1, 1)}
+                    aria-label="Next photo"
+                    className="inline-flex items-center justify-center w-10 h-10 bg-black/70 border border-white/25 hover:border-[#FF6A00] hover:bg-[#FF6A00] text-white transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Thumbnail Strip / Indicator */}
+            <div className="mt-3 grid grid-cols-4 gap-2.5">
+              {slides.map((slide, idx) => {
+                const isCurrent = idx === activeIndex;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => goTo(idx, idx > activeIndex ? 1 : -1)}
+                    aria-label={`View slide ${idx + 1}: ${slide.eyebrow}`}
+                    className={`relative aspect-[16/10] overflow-hidden border transition-all cursor-pointer ${
+                      isCurrent
+                        ? 'border-[#FF6A00] opacity-100 ring-1 ring-[#FF6A00]/60'
+                        : 'border-white/15 opacity-55 hover:opacity-90'
+                    }`}
                   >
                     <FallbackImage
-                      src={insetPhoto.src}
-                      alt={insetPhoto.alt}
+                      src={slide.src}
+                      alt=""
                       loading="lazy"
-                      fallbackLabel={insetPhoto.fallbackLabel}
-                      className="w-full h-full object-cover object-[center_22%]"
+                      fallbackLabel={slide.eyebrow}
+                      className="w-full h-full object-cover object-[center_20%]"
                     />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF6A00] flex items-center gap-1.5">
-                  <span>{insetPhoto.badgeTitle}</span>
-                  <ArrowLeftRight className="w-3 h-3" aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Company History & Roots Timeline */}
+        <div className="pt-12 border-t border-white/[0.14]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+            {milestones.map((m) => (
+              <div key={m.title} className="border-l-2 border-[#FF6A00]/70 pl-5">
+                <p className="font-display font-bold uppercase text-3xl sm:text-4xl text-[#FF6A00] tabular-nums">
+                  {m.tag}
                 </p>
-                <p className="mt-1 text-xs font-medium text-[#D5D5D5] leading-relaxed">
-                  {insetPhoto.caption}
-                </p>
+                <h3 className="mt-2 font-display font-bold uppercase tracking-[0.04em] text-lg text-white">
+                  {m.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#BDBDBD]">{m.detail}</p>
               </div>
-            </button>
-          )}
+            ))}
+          </div>
         </div>
       </div>
     </section>

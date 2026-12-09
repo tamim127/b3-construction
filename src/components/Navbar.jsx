@@ -63,7 +63,7 @@ export function Navbar({ currentPage, onNavigate, onRequestEstimate }) {
 
       <div className="relative w-full h-full px-4 sm:px-6 lg:pl-[3.6%] lg:pr-[2.2%] flex items-center justify-between gap-6">
         <a
-          href="/"
+          href="/#/"
           onClick={(e) => handleNavClick(e, 'home')}
           className="relative z-10 w-[128px] sm:w-[144px] lg:w-[clamp(144px,10.2vw,230px)] h-[86%] overflow-hidden shrink-0 focus-visible:outline-[#FF6A00]"
           aria-label="B3 Construction Home"

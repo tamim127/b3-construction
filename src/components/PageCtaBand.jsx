@@ -22,7 +22,7 @@ export function PageCtaBand({
             'radial-gradient(circle at 15% 50%, rgba(255,106,0,0.12), transparent 45%)',
         }}
       />
-      <div className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-7 sm:gap-8">
+      <div className="relative z-10 max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col lg:flex-row lg:items-center justify-between gap-7 sm:gap-8">
         <div>
           <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3 flex items-center gap-3">
             <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />

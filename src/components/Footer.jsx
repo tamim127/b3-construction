@@ -29,7 +29,7 @@ export function Footer({ onNavigate, onSelectService }) {
 
   return (
     <footer className="relative w-full bg-[#0A0A0A] pt-14 sm:pt-20 pb-8 sm:pb-10 overflow-hidden">
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6">
+      <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-12">
         <div className="pb-10 sm:pb-14 border-b border-white/[0.16] overflow-hidden">
           <motion.div
             initial={!shouldReduceMotion && { opacity: 0, y: 48 }}
@@ -53,7 +53,7 @@ export function Footer({ onNavigate, onSelectService }) {
         <div className="py-10 sm:py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 border-b border-white/[0.14]">
           <div className="lg:col-span-4">
             <a
-              href="/"
+              href="/#/"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate?.('home');
@@ -73,7 +73,7 @@ export function Footer({ onNavigate, onSelectService }) {
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
-                href="/contact"
+                href="/#/contact"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate?.('contact');
@@ -94,7 +94,7 @@ export function Footer({ onNavigate, onSelectService }) {
                 </svg>
               </a>
               <a
-                href="/contact"
+                href="/#/contact"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate?.('contact');
@@ -113,7 +113,7 @@ export function Footer({ onNavigate, onSelectService }) {
                 </svg>
               </a>
               <a
-                href="/contact"
+                href="/#/contact"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate?.('contact');
@@ -143,7 +143,7 @@ export function Footer({ onNavigate, onSelectService }) {
             <ul className="space-y-3 text-sm text-[#929292]">
               <li>
                 <a
-                  href="/"
+                  href="/#/"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate?.('home');
@@ -155,7 +155,7 @@ export function Footer({ onNavigate, onSelectService }) {
               </li>
               <li>
                 <a
-                  href="/about"
+                  href="/#/about"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate?.('about');
@@ -167,7 +167,7 @@ export function Footer({ onNavigate, onSelectService }) {
               </li>
               <li>
                 <a
-                  href="/services"
+                  href="/#/services"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate?.('services');
@@ -179,7 +179,7 @@ export function Footer({ onNavigate, onSelectService }) {
               </li>
               <li>
                 <a
-                  href="/projects"
+                  href="/#/projects"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate?.('projects');
@@ -191,7 +191,7 @@ export function Footer({ onNavigate, onSelectService }) {
               </li>
               <li>
                 <a
-                  href="/contact"
+                  href="/#/contact"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate?.('contact');

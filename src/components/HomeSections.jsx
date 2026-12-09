@@ -5,17 +5,17 @@ import { useSiteContent } from '../context/SiteContentContext';
 import { FallbackImage } from './FallbackImage';
 
 export function HomeStatsStrip() {
-  const { settings, projects, services } = useSiteContent();
+  const { settings } = useSiteContent();
   const stats = [
-    { value: `${projects.length}+`, label: 'COMPLETED PROJECT PHOTOS' },
-    { value: `${services.length}`, label: 'CORE CONSTRUCTION SERVICES' },
-    { value: 'JACK COUNTY', label: '& SURROUNDING TEXAS COUNTIES' },
-    { value: settings.contactPhone || '940-229-1186', label: 'CALL OR TEXT FOR ESTIMATES' },
+    { value: settings.stat1Value, label: settings.stat1Label },
+    { value: settings.stat2Value, label: settings.stat2Label },
+    { value: settings.stat3Value, label: settings.stat3Label },
+    { value: settings.stat4Value, label: settings.stat4Label },
   ];
 
   return (
     <section className="w-full bg-[#0b0b0b] border-b border-white/[0.16]">
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 grid grid-cols-2 lg:grid-cols-4 [&>*:nth-child(odd)]:border-r [&>*:nth-child(-n+2)]:border-b lg:[&>*]:border-b-0 lg:[&>*:not(:last-child)]:border-r border-white/[0.1]">
+      <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-2 lg:grid-cols-4 [&>*:nth-child(odd)]:border-r [&>*:nth-child(-n+2)]:border-b lg:[&>*]:border-b-0 lg:[&>*:not(:last-child)]:border-r border-white/[0.1]">
         {stats.map((item) => (
           <div key={item.label} className="py-4 px-3 sm:py-6 sm:px-6 border-white/[0.1]">
             <p className="font-display font-bold uppercase tracking-tight text-lg sm:text-2xl lg:text-3xl text-[#FF6A00] tabular-nums leading-tight">
@@ -65,7 +65,7 @@ export function HomeIntroSection({ onLearnMore }) {
 
   return (
     <section className="relative w-full bg-[#141414] py-14 sm:py-20 lg:py-24 border-b border-white/[0.16] overflow-hidden">
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6">
+      <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <motion.div
             initial={!shouldReduceMotion && { opacity: 0, y: 18 }}
@@ -78,39 +78,12 @@ export function HomeIntroSection({ onLearnMore }) {
               <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
               {settings.aboutEyebrow}
             </p>
-            <h2 className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[32px] sm:text-[44px] lg:text-[54px] text-white text-balance">
+            <h2 className="font-display font-bold uppercase tracking-tight leading-[1.0] text-[32px] sm:text-[44px] lg:text-[54px] text-white text-balance whitespace-pre-line">
               {settings.aboutTitle}
             </h2>
             <div className="mt-5 space-y-3.5 text-[15px] sm:text-base leading-relaxed text-[#D5D5D5] max-w-[60ch]">
               <p>{settings.aboutParagraph1}</p>
               <p>{settings.aboutParagraph2}</p>
-            </div>
-
-            <div className="mt-7 pt-6 border-t border-white/[0.14] grid grid-cols-1 sm:grid-cols-3 gap-5">
-              <div>
-                <p className="font-display text-base font-semibold uppercase tracking-wide text-white">
-                  {settings.aboutPillar1Title}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#929292]">
-                  {settings.aboutPillar1Desc}
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-base font-semibold uppercase tracking-wide text-white">
-                  {settings.aboutPillar2Title}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#929292]">
-                  {settings.aboutPillar2Desc}
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-base font-semibold uppercase tracking-wide text-white">
-                  {settings.aboutPillar3Title}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#929292]">
-                  {settings.aboutPillar3Desc}
-                </p>
-              </div>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -273,7 +246,7 @@ export function HomeFeaturedServices({ onViewAllServices, onSelectService }) {
 
   return (
     <section className="relative w-full bg-[#101010] py-14 sm:py-20 lg:py-24 border-b border-white/[0.16]">
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-5">
+      <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-12 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-5">
         <div>
           <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3 flex items-center gap-3">
             <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
@@ -292,12 +265,12 @@ export function HomeFeaturedServices({ onViewAllServices, onSelectService }) {
           onClick={onViewAllServices}
           className="inline-flex items-center justify-center gap-2.5 px-5 py-3 border border-[#FF6A00] bg-transparent hover:bg-[#FF6A00] text-white font-display text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase whitespace-nowrap shrink-0 transition-colors cursor-pointer"
         >
-          <span>OUR SERVICES PAGE</span>
+          <span>{settings.servicesHomeCta || 'EXPLORE OUR SERVICES'}</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
 
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 lg:gap-4">
         {services.map((service, index) => (
           <motion.button
             key={service.id}
@@ -306,8 +279,8 @@ export function HomeFeaturedServices({ onViewAllServices, onSelectService }) {
             initial={!shouldReduceMotion && { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="group relative h-[300px] sm:h-[330px] overflow-hidden bg-[#171717] text-left border border-white/[0.12] hover:border-[#FF6A00] transition-colors cursor-pointer"
+            transition={{ duration: 0.5, delay: (index % 4) * 0.06, ease: [0.16, 1, 0.3, 1] }}
+            className="group relative h-[280px] sm:h-[310px] overflow-hidden bg-[#171717] text-left border border-white/[0.12] hover:border-[#FF6A00] transition-colors cursor-pointer"
           >
             <FallbackImage
               src={service.image}
@@ -318,18 +291,18 @@ export function HomeFeaturedServices({ onViewAllServices, onSelectService }) {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/15"
+              className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/15"
             />
-            <div className="relative z-10 flex items-center justify-between p-5">
+            <div className="relative z-10 flex items-center justify-between p-4 sm:p-5">
               <span className="font-display text-xs font-semibold tracking-[0.2em] text-[#D5D5D5]">
                 0{index + 1}
               </span>
-              <span className="inline-flex items-center justify-center w-9 h-9 bg-[#101010]/70 border border-white/20 text-white group-hover:bg-[#FF6A00] group-hover:border-[#FF6A00] transition-colors">
+              <span className="inline-flex items-center justify-center w-8 h-8 bg-[#101010]/70 border border-white/20 text-white group-hover:bg-[#FF6A00] group-hover:border-[#FF6A00] transition-colors">
                 <ArrowUpRight className="w-4 h-4" />
               </span>
             </div>
-            <div className="absolute inset-x-0 bottom-0 z-10 p-5">
-              <h3 className="font-display font-bold uppercase tracking-[0.04em] text-xl text-white">
+            <div className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-5">
+              <h3 className="font-display font-bold uppercase tracking-[0.04em] text-lg text-white leading-tight">
                 {service.title}
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-[#D5D5D5] line-clamp-2">
@@ -363,7 +336,7 @@ export function HomeProjectsPreview({ onViewProjects }) {
 
   return (
     <section className="relative w-full bg-[#171717] py-14 sm:py-20 lg:py-24 border-b border-white/[0.16]">
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-5">
+      <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-12 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-5">
         <div>
           <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#FF6A00] mb-3 flex items-center gap-3">
             <span aria-hidden="true" className="inline-block w-6 h-[2px] bg-[#FF6A00]" />
@@ -384,7 +357,7 @@ export function HomeProjectsPreview({ onViewProjects }) {
         </button>
       </div>
 
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {picks.map((project, idx) => (
           <motion.button
             key={project.id}

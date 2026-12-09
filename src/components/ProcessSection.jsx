@@ -10,7 +10,7 @@ export function ProcessSection() {
       id="process"
       className="relative w-full bg-[#101010] py-14 sm:py-24 lg:py-32 border-b border-white/[0.16]"
     >
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 lg:px-6">
+      <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-12">
         <motion.div
           initial={!shouldReduceMotion && { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
